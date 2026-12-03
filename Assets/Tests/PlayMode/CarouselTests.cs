@@ -87,7 +87,7 @@ namespace SimpleScroll.Tests
                 scroll.SetPositionIndex(3, false);
                 yield return null;
                 scroll.SetNormalizedPosition(340f / 900f);
-                scroll.Stop();
+                scroll.StopScroll();
                 var expected = axis == 0 ? -340f : 340f;
                 for (var frame = 0; frame < 5; frame++)
                 {
@@ -108,20 +108,19 @@ namespace SimpleScroll.Tests
         }
 
         [UnityTest]
-        public IEnumerator LegacyStopScrollRetainsCarouselSnapBehavior()
+        public IEnumerator StopScrollDoesNotSnapCarousel()
         {
             var scroll = Create(1, false);
             yield return null;
             scroll.SetPositionIndex(3, false);
             yield return null;
             scroll.SetNormalizedPosition(340f / 900f);
-#pragma warning disable CS0618 // Verify legacy snapping even when the selected index is unchanged.
             scroll.StopScroll();
-#pragma warning restore CS0618
             var deadline = Time.realtimeSinceStartup + 3f;
             while (!scroll.IsIdling && Time.realtimeSinceStartup < deadline) yield return null;
+            for (var frame = 0; frame < 5; frame++) yield return null;
             Assert.That(scroll.IsIdling, Is.True);
-            Assert.That(scroll.ScrollPosition, Is.EqualTo(300f).Within(0.001f));
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(340f).Within(0.001f));
         }
 
         [UnityTest]

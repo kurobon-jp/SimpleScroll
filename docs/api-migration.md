@@ -4,10 +4,10 @@
 
 ## 停止とCarouselのスナップ
 
-全Scrollで現在位置に止める場合はStopを使う。速度、目標位置、セル追従を解除し、セルの途中でもその位置を維持する。
+全Scrollで現在位置に止める場合は正式APIのStopScrollを使う。速度、目標位置、セル追従を解除した後、停止前の速度を渡してOnStopScrollを1回呼ぶ。Carouselでもセルの途中で停止する。
 
 ```csharp
-scroll.Stop();
+scroll.StopScroll();
 ```
 
 Carouselで最寄りセルへ移動する場合は、停止とは独立した操作として指定する。
@@ -17,7 +17,7 @@ carousel.SnapToNearest();       // 最寄りセルへスムーズに移動
 carousel.SnapToNearest(false); // 即時移動
 ```
 
-旧StopScrollは1.xの互換入口として残す。ListとGridでは停止し、Carouselでは従来の速度方向を考慮したセル選択とスナップを維持する。新しいSnapToNearestは現在位置から最寄りセルを選ぶため、慣性の速度方向を考慮する旧動作とは選択結果が異なる場合がある。
+StopScrollは非推奨化しない。従来CarouselでStopScrollに含まれていたスナップは分離する。停止後に最寄りセルへ移動したい場合は、StopScrollとSnapToNearestを順に呼ぶ。SnapToNearestは現在位置から最寄りセルを選び、停止前の速度方向によるセル送りは行わない。
 
 ## レイアウト更新と位置変更
 
@@ -55,11 +55,11 @@ MoveToPosition(position, smooth: true);
 
 旧UpdatePositionの引数付きオーバーロードは、目標を更新して新しい更新処理へ転送する。既存の継承コードは警告付きでコンパイルできる。
 
-新しいStopではOnStopScrollを呼ばない。独自の追従情報の解除はOnScrollInterruptedで行う。このフックは停止、別の移動要求、ユーザー操作、コンポーネントの無効化でも呼ばれる。旧OnStopScrollは旧StopScrollの互換動作に限定する。
+OnStopScrollは停止後の拡張処理として維持する。フックが呼ばれる時点では速度と移動目標が解除されており、フック内から別の移動を開始することもできる。一般的な追従情報の解除はOnScrollInterruptedで行う。このフックは停止以外にも、別の移動要求、ユーザー操作、コンポーネントの無効化で呼ばれる。CarouselのスナップをOnStopScrollへ結び付けない。
 
 ## 継続して使うAPIと保留する変更
 
-SetDataSource、Refreshの両オーバーロード、SetPositionIndex、SetScrollPosition、位置参照プロパティ、操作可否プロパティ、状態イベント、CarouselのNextとPrevは維持する。役割が明確なAPIを名前だけの理由で非推奨にしない。
+StopScroll、SetDataSource、Refreshの両オーバーロード、SetPositionIndex、SetScrollPosition、位置参照プロパティ、操作可否プロパティ、状態イベント、CarouselのNextとPrevは維持する。役割が明確なAPIを名前だけの理由で非推奨にしない。
 
 SetPositionIndexとSetScrollPositionの引数設計はoffsetとduration対応時にまとめて決め、移行を繰り返さない。Carouselのindexはループ上の位置、その他のScrollのindexはデータindexとして扱う。位置指定の単位はRectTransformと同じで、現在の直接座標は縦が正、横が負の方向へ末尾に進む。
 

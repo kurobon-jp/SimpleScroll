@@ -14,7 +14,7 @@ Scrollerが現在位置、目標位置、速度、移動状態を管理する。
 - ドラッグ、ホイール、スクロールバー、直接の位置指定、無効化で以前のセル追従を解除する。
 - 更新処理で配列、LINQ、クロージャ、コルーチンを新規に作らない。セルの仮想化とプールを維持する。
 
-全Scrollで停止するStopと、CarouselのSnapToNearestを分離する。旧StopScrollはObsolete警告付きで残し、Carouselの従来のスナップ動作を維持する。移行方法は[API移行ガイド](api-migration.md)を参照する。
+全Scrollの正式な停止APIはStopScrollとし、停止後のOnStopScrollフックを維持する。CarouselのSnapToNearestは停止から分離する。移行方法は[API移行ガイド](api-migration.md)を参照する。
 
 ### LazyLayoutの追加課題
 
@@ -24,14 +24,14 @@ Scrollerが現在位置、目標位置、速度、移動状態を管理する。
 
 移動管理の変更では、従来のprotected UpdatePositionの引数付きオーバーロードを薄い転送として残し、Obsoleteで引数なしUpdatePositionとMoveToPositionへの移行を案内する。既存の継承コードは警告付きでコンパイルできる。旧APIは1.xでは削除せず、2.0で削除する予定とする。
 
-Stop、SnapToNearest、SetNormalizedPositionを実装し、旧StopScrollを非推奨化する。位置指定付きRefreshは正式APIとして維持する。その他のAPIの方針は以下のとおり。
+StopScrollと停止フックを正式APIとして維持し、SnapToNearestとSetNormalizedPositionを実装する。位置指定付きRefreshは正式APIとして維持する。その他のAPIの方針は以下のとおり。
 
 | 現行API | 見直し内容 |
 | --- | --- |
 | SetPositionIndex | indexがデータindexなのか表示位置なのかを明確にする。Carouselのループ位置との違いも定義する |
 | SetScrollPosition | index指定と同じ移動管理を使い、直接位置指定の単位と符号を定義する |
 | smooth引数 | duration追加時に即時移動と時間指定へ整理する。現在の追従係数を秒数へ直接変換しない |
-| StopScroll | StopとSnapToNearestへ分離済み。旧動作は互換入口として維持する |
+| StopScroll | 正式APIとして維持し、停止後にOnStopScrollを呼ぶ。CarouselのスナップはSnapToNearestで明示する |
 | Refreshのオーバーロード | 位置指定付きRefresh、Refresh(bool)、SetNormalizedPositionを用途別の正式APIとして維持する。更新と表示位置の指定を一度に行えるようにする |
 | VisibleRangeとOnVisibleRangeChanged | 非連続の可視indexを正確に扱うAPIへ移行する |
 | protectedのRepositionとUpdatePosition | 継承する利用者も移行対象とし、公開メソッドと同じく変更手順を定義する |

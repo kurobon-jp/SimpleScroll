@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -49,7 +49,7 @@ namespace SimpleScroll
 
         protected override void PrepareScroll()
         {
-            if (_targetIndex >= DataSource.GetDataCount()) Stop();
+            if (_targetIndex >= DataSource.GetDataCount()) StopScroll();
         }
 
         protected override Range Reposition(float scrollDelta, bool isResized)
@@ -189,7 +189,7 @@ namespace SimpleScroll
         public void SetPositionIndex(int positionIndex, float anchor = 0.5f, bool smooth = true)
         {
             if (DataSource == null) return;
-            Stop();
+            StopScroll();
             var dataCount = DataSource.GetDataCount();
             if (dataCount == 0) return;
             positionIndex = Mathf.Clamp(positionIndex, 0, dataCount - 1);

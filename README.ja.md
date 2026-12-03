@@ -103,9 +103,9 @@ _scroll.Refresh(1f, false); // 表示中のセルを維持し、末尾を指定�
 
 `Refresh(false)`は表示中のセルを維持してレイアウトを再計算し、`Refresh()`は再バインドも行います。正規化位置は、初期化済みの有限スクロール範囲で使います。ループするCarouselには正規化位置がありません。
 
-`CarouselScroll.SnapToNearest()`は最寄りセルの中央へ移動します。`false`を渡すと即時移動します。`Stop()`はCarouselでもセルの途中の位置を保持します。
+`CarouselScroll.SnapToNearest()`は最寄りセルの中央へ移動します。`false`を渡すと即時移動します。`StopScroll()`はCarouselでもセルの途中の位置を保持します。
 
-`StopScroll()`とprotectedの`UpdatePosition(float)`は、Obsolete警告付きで利用できます。置換先と互換動作は[API移行ガイド](docs/api-migration.md)を参照してください。
+`StopScroll()`は正式APIとして維持し、停止後に`OnStopScroll()`を呼びます。Carouselのスナップは別操作です。[API移行ガイド](docs/api-migration.md)を参照してください。
 
 `LazyLayoutListScroll`は未計測セルに推定サイズを使うため、途中の正規化位置は計測によって変わることがあります。特定のセルへ移動する場合は`SetPositionIndex`を使ってください。
 

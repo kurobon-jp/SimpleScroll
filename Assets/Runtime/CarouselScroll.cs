@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -100,14 +100,6 @@ namespace SimpleScroll
             _scrollDelta %= 1f;
         }
 
-        protected override void OnStopScroll(float velocity)
-        {
-            var stopPos = ScrollOffset / CellStride;
-            var positionIndex = velocity < 0 ? Mathf.CeilToInt(stopPos) : Mathf.FloorToInt(stopPos);
-            SetPositionIndex(positionIndex, true, false);
-            Scroller.MoveTo(ToScrollPosition(_positionIndex * CellStride), true);
-        }
-
         protected override Range Reposition(float scrollDelta, bool isResized)
         {
             var visibleRange = Range.Empty;
@@ -206,8 +198,7 @@ namespace SimpleScroll
             OnSelected?.Invoke(positionIndex);
             if (!smooth)
             {
-                Scroller.MoveTo(ToScrollPosition(positionIndex * CellStride), false);
-                Stop();
+                MoveToPosition(ToScrollPosition(positionIndex * CellStride), false);
             }
             else if (snap)
             {

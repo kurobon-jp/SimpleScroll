@@ -248,7 +248,7 @@ namespace SimpleScroll
             _pointerId = int.MinValue;
             if (!IsDraggable)
             {
-                Stop();
+                StopScroll();
                 return;
             }
             var targetPosition = Scroller.OnEndDrag(e);
@@ -321,19 +321,13 @@ namespace SimpleScroll
         {
         }
 
-        /// <summary>Cancels movement and cell tracking at the current position.</summary>
-        public void Stop()
-        {
-            _pointerId = int.MinValue;
-            InterruptScroll();
-            Scroller.Stop();
-        }
-
-        [Obsolete("Use Stop() to stop at the current position. CarouselScroll.SnapToNearest() explicitly snaps to a cell.")]
+        /// <summary>Stops at the current position, then invokes OnStopScroll with the previous velocity.</summary>
         public void StopScroll()
         {
             var velocity = Scroller.Velocity;
-            Stop();
+            _pointerId = int.MinValue;
+            InterruptScroll();
+            Scroller.Stop();
             OnStopScroll(velocity);
         }
 

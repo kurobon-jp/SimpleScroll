@@ -9,6 +9,24 @@ using Object = UnityEngine.Object;
 
 namespace SimpleScroll.Tests
 {
+    public class StopAwareScroll : BaseScroll<IDataSource>
+    {
+        public int StopCount;
+        public float StoppedVelocity;
+        public bool WasIdle;
+        public bool RestartOnStop;
+        public void Move(float position, bool smooth) => MoveToPosition(position, smooth);
+        protected override float GetScrollSize() => 1000f;
+        protected override Range Reposition(float scrollDelta, bool isResized) => Range.Empty;
+        protected override void OnStopScroll(float velocity)
+        {
+            StopCount++;
+            StoppedVelocity = velocity;
+            WasIdle = IsIdling;
+            if (RestartOnStop) MoveToPosition(600f, true);
+        }
+    }
+
     public class ScrollTests
     {
         private GameObject _root;
@@ -71,7 +89,7 @@ namespace SimpleScroll.Tests
             scrollType.GetMethod("SetDataSource").Invoke(scroll, new object[] { source });
             scrollType.GetMethod("Refresh", new[] { typeof(bool) }).Invoke(scroll, new object[] { true });
             scrollType.GetMethod("SetPositionIndex").Invoke(scroll, new object[] { 10, 0.5f, true });
-            scrollType.GetMethod("Stop").Invoke(scroll, null);
+            scrollType.GetMethod("StopScroll").Invoke(scroll, null);
             var position = (float)scrollType.GetProperty("ScrollPosition").GetValue(scroll);
             for (var i = 0; i < 3; i++)
                 scrollType.GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroll, null);
@@ -114,7 +132,7 @@ namespace SimpleScroll.Tests
                 if (handled) return;
                 handled = true;
                 if (replace) scroll.SetNormalizedPosition(0.25f);
-                else scroll.Stop();
+                else scroll.StopScroll();
             });
             scroll.SetNormalizedPosition(0.5f);
             Assert.That(handled, Is.True);
@@ -192,7 +210,7 @@ namespace SimpleScroll.Tests
             {
                 if (handled || Mathf.Abs(value * direction - 520f) > 0.001f) return;
                 handled = true;
-                if (action == 0) scroll.Stop();
+                if (action == 0) scroll.StopScroll();
                 else if (action == 1) scroll.SetNormalizedPosition(0.5f);
                 else if (action == 2) scroll.SetNormalizedPosition(1f);
                 else scroll.SetPositionIndex(9, smooth: false);
@@ -431,7 +449,7 @@ namespace SimpleScroll.Tests
             var pending = typeof(BaseScroll<ILazyLayoutDataSource>).GetField("_normalizedPosition", BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.That(pending.GetValue(scroll), Is.EqualTo(1f));
             if (navigateToCell) scroll.SetPositionIndex(9, smooth: false);
-            else scroll.Stop();
+            else scroll.StopScroll();
             Assert.That(pending.GetValue(scroll), Is.NaN);
             for (var frame = 0; frame < 20; frame++) Tick(scroll);
             Assert.That(pending.GetValue(scroll), Is.NaN);
@@ -470,18 +488,54 @@ namespace SimpleScroll.Tests
         }
 
         [Test]
-        public void LegacyStopScrollStillStopsListNavigation()
+        public void StopScrollStopsListNavigation()
         {
             var scroll = Create<FixedListScroll>(1);
             scroll.SetDataSource(new Source { Prefab = _prefab });
             Tick(scroll);
             scroll.SetPositionIndex(50);
-#pragma warning disable CS0618 // Verify the supported legacy entry point.
             scroll.StopScroll();
-#pragma warning restore CS0618
             Tick(scroll);
             Assert.That(scroll.IsIdling, Is.True);
             Assert.That(scroll.ScrollPosition, Is.EqualTo(0f));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void StopScrollInvokesInheritedHookAfterStoppingWithPreviousVelocity(int axis)
+        {
+            var scroll = Create<StopAwareScroll>(axis);
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            Tick(scroll);
+            var direction = axis == 0 ? -1f : 1f;
+            scroll.Move(200f * direction, false);
+            scroll.Move(800f * direction, true);
+            var scroller = typeof(BaseScroll<IDataSource>).GetProperty("Scroller", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroll);
+            scroller.GetType().GetField("_velocity", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(scroller, -direction * 250f);
+            scroll.StopScroll();
+            Assert.That(scroll.StopCount, Is.EqualTo(1));
+            Assert.That(scroll.StoppedVelocity, Is.EqualTo(250f));
+            Assert.That(scroll.WasIdle, Is.True);
+            Tick(scroll);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(200f * direction));
+            Assert.That(scroll.IsIdling, Is.True);
+            Assert.That(scroll.StopCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void StopHookCanStartAnotherMovement()
+        {
+            var scroll = Create<StopAwareScroll>(1);
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            Tick(scroll);
+            scroll.Move(800f, true);
+            scroll.RestartOnStop = true;
+            scroll.StopScroll();
+            Assert.That(scroll.StopCount, Is.EqualTo(1));
+            Assert.That(scroll.WasIdle, Is.True);
+            Assert.That(scroll.IsSnapping, Is.True);
+            var scroller = typeof(BaseScroll<IDataSource>).GetProperty("Scroller", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroll);
+            Assert.That(scroller.GetType().GetProperty("TargetPosition", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroller), Is.EqualTo(600f));
         }
 
         private T Create<T>(int axis) where T : Component

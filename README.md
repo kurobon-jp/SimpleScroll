@@ -103,9 +103,9 @@ Use `Refresh(normalizedPosition, isRefreshVisibleCells)` to update data and layo
 
 `Refresh(false)` recalculates the layout while retaining visible cells. `Refresh()` also rebinds them. Normalized navigation requires an initialized, finite scroll range; looping carousels have no normalized position.
 
-`CarouselScroll.SnapToNearest()` explicitly animates to the nearest cell; pass `false` to snap immediately. `Stop()` holds the current position, including between carousel cells.
+`CarouselScroll.SnapToNearest()` explicitly animates to the nearest cell; pass `false` to snap immediately. `StopScroll()` holds the current position, including between carousel cells.
 
-`StopScroll()` and the protected `UpdatePosition(float)` remain available with obsolete warnings. See [API migration](docs/api-migration.md) for replacements and compatibility behavior.
+`StopScroll()` remains a supported API and invokes `OnStopScroll()` after stopping. Carousel snapping is a separate operation. See [API migration](docs/api-migration.md).
 
 `LazyLayoutListScroll` uses estimated sizes for unmeasured cells. Intermediate normalized positions can change as cells are measured; use `SetPositionIndex` to navigate to a specific item.
 
