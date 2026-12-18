@@ -202,7 +202,7 @@ namespace SimpleScroll
             }
             else if (snap)
             {
-                Scroller.MoveTo(ToScrollPosition(positionIndex * CellStride), true);
+                MoveToPosition(ToScrollPosition(positionIndex * CellStride), true);
             }
         }
 

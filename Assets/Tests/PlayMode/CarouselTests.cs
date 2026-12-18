@@ -124,6 +124,32 @@ namespace SimpleScroll.Tests
         }
 
         [UnityTest]
+        public IEnumerator SmoothNavigationCancelsActiveDrag()
+        {
+            foreach (var axis in new[] { 0, 1 })
+            foreach (var next in new[] { false, true })
+            {
+                var scroll = Create(axis, false);
+                yield return null;
+                scroll.SetPositionIndex(3, false);
+                var pointer = new PointerEventData(null) { pointerDrag = _root, pointerId = 1 };
+                ((IBeginDragHandler)scroll).OnBeginDrag(pointer);
+                if (next) scroll.Next();
+                else scroll.SetPositionIndex(6, true);
+                ((IEndDragHandler)scroll).OnEndDrag(pointer);
+
+                var expected = (next ? 400f : 600f) * (axis == 0 ? -1f : 1f);
+                var deadline = Time.realtimeSinceStartup + 4f;
+                while (!scroll.IsIdling && Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.That(scroll.IsIdling, Is.True);
+                Assert.That(scroll.ScrollPosition, Is.EqualTo(expected).Within(0.001f));
+                Object.Destroy(_root);
+                Object.Destroy(_prefab);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator DragWithoutInertiaSnapsToSelectedCell()
             => VerifyReleaseSnaps(false, false);
 
