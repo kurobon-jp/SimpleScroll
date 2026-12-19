@@ -2,6 +2,8 @@
 using UnityEditor;
 #endif
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -26,6 +28,9 @@ namespace SimpleScroll
         private bool _isResized;
         private float _normalizedPosition = float.NaN;
         private uint _normalizedRequestVersion;
+        private TaskCompletionSource<bool> _positionCompletion;
+        private CancellationToken _positionCancellation;
+        private bool _positionStartPending;
         private ScrollbarEventDetector _scrollbarEventDetector;
 
         internal Scroller Scroller
@@ -135,6 +140,13 @@ namespace SimpleScroll
 
         public void SetDataSource(TDataSource dataSource)
         {
+            if (!ReferenceEquals(DataSource, dataSource))
+            {
+                _pointerId = int.MinValue;
+                InterruptScroll();
+                Scroller.Stop();
+                SetDirty();
+            }
             DataSource = dataSource;
             CellViewPool.SetDataSource(dataSource);
         }
@@ -175,7 +187,20 @@ namespace SimpleScroll
 
         protected void UpdatePosition()
         {
+            try { UpdatePositionCore(); }
+            catch (Exception exception)
+            {
+                var completion = _positionCompletion;
+                if (completion != null) FailPositionRequest(completion, exception);
+                throw;
+            }
+        }
+
+        private void UpdatePositionCore()
+        {
             if (DataSource == null) return;
+            if (_positionCompletion != null && _positionCancellation.IsCancellationRequested) StopScroll();
+            var completion = _positionCompletion;
             EnsureLayout();
             var dataCount = _dataCount;
             if (dataCount == 0)
@@ -205,6 +230,9 @@ namespace SimpleScroll
             }
 
             Scroller.NotifyScrollStateChanged();
+            if (completion != null && ReferenceEquals(completion, _positionCompletion) &&
+                !_positionStartPending && Scroller.IsIdling && !HasPendingPositionRequest)
+                EndPositionRequest(true);
         }
 
         [Obsolete("Use MoveToPosition(position, smooth) to start movement and UpdatePosition() to update it.")]
@@ -300,6 +328,8 @@ namespace SimpleScroll
 
         private void InterruptScroll()
         {
+            if (_positionCompletion != null)
+                EndPositionRequest(!_positionStartPending && Scroller.IsIdling && !HasPendingPositionRequest);
             unchecked { _normalizedRequestVersion++; }
             _normalizedPosition = float.NaN;
             OnScrollInterrupted();
@@ -310,11 +340,105 @@ namespace SimpleScroll
 
         protected virtual void PrepareScroll() {}
 
+        protected virtual bool HasPendingPositionRequest => false;
+
+        // Only async calls allocate a completion source. Cancellation is polled on the Unity thread.
+        protected Task BeginPositionAsync(CancellationToken cancellationToken, bool deferStart = false)
+        {
+            if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
+            if (!isActiveAndEnabled)
+                return Task.FromException(new InvalidOperationException("The scroll must be active and enabled."));
+            _pointerId = int.MinValue;
+            InterruptScroll();
+            Scroller.Stop();
+            // This task is a promise, with no delegate to run in the producer's context.
+            // Awaiters capture their own context; avoid capturing it again for the promise.
+            if (ExecutionContext.IsFlowSuppressed())
+                _positionCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            else
+            {
+                using (ExecutionContext.SuppressFlow())
+                    _positionCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            }
+            _positionCancellation = cancellationToken;
+            _positionStartPending = deferStart;
+            return _positionCompletion.Task;
+        }
+
+        protected Task MoveToPositionAsync(float position, float duration, ScrollEase easing, CancellationToken cancellationToken)
+        {
+            ScrollEasing.Validate(duration, easing);
+            var task = BeginPositionAsync(cancellationToken);
+            StartPositionAsync(task, position, duration, easing);
+            return task;
+        }
+
+        protected void StartPositionAsync(Task task, float position, float duration, ScrollEase easing)
+        {
+            var completion = _positionCompletion;
+            if (completion == null || !ReferenceEquals(task, completion.Task) || task.IsCompleted) return;
+            if (_positionCancellation.IsCancellationRequested)
+            {
+                EndPositionRequest(false);
+                return;
+            }
+            try
+            {
+                _positionStartPending = false;
+                Scroller.ScrollTo(position, duration, easing);
+                if (ReferenceEquals(completion, _positionCompletion) && Scroller.IsIdling && !HasPendingPositionRequest)
+                    EndPositionRequest(true);
+            }
+            catch (Exception exception)
+            {
+                FailPositionRequest(completion, exception);
+            }
+        }
+
+        protected void FailPositionRequest(Task task, Exception exception)
+        {
+            var completion = _positionCompletion;
+            if (completion != null && ReferenceEquals(task, completion.Task))
+                FailPositionRequest(completion, exception);
+        }
+
+        private void FailPositionRequest(TaskCompletionSource<bool> completion, Exception exception)
+        {
+            if (ReferenceEquals(completion, _positionCompletion))
+            {
+                _positionCompletion = null;
+                _positionCancellation = default;
+                _positionStartPending = false;
+                Scroller.Stop();
+                InterruptScroll();
+            }
+            completion.TrySetException(exception);
+        }
+
+        private void EndPositionRequest(bool completed)
+        {
+            var completion = _positionCompletion;
+            var cancellation = _positionCancellation;
+            _positionCompletion = null;
+            _positionCancellation = default;
+            _positionStartPending = false;
+            if (completed && !cancellation.IsCancellationRequested) completion.TrySetResult(true);
+            else completion.TrySetCanceled(cancellation);
+        }
+
         protected void MoveToPosition(float position, bool smooth)
         {
             _pointerId = int.MinValue;
             InterruptScroll();
             Scroller.MoveTo(position, smooth);
+        }
+
+        protected void MoveToPosition(float position, float duration, ScrollEase easing)
+        {
+            ScrollEasing.Validate(duration, easing);
+            _pointerId = int.MinValue;
+            InterruptScroll();
+            Scroller.ScrollTo(position, duration, easing);
         }
 
         protected virtual void OnNormalizePositionChanged(float normalizedPosition)

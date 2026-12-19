@@ -1,4 +1,7 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
 
 namespace SimpleScroll
 {
@@ -89,21 +92,52 @@ namespace SimpleScroll
             return visibleRange;
         }
 
-        public void SetPositionIndex(int positionIndex, float anchor = 0.5f, bool smooth = true)
+        public void SetPositionIndex(int positionIndex, float anchor = 0.5f, float offset = 0f, float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic)
         {
             if (DataSource == null) return;
+            ScrollEasing.Validate(duration, easing, offset);
+            if (TryGetIndexPosition(positionIndex, anchor, offset, out var position))
+                SetScrollPosition(position, duration, easing);
+        }
+
+        public Task SetPositionIndexAsync(int positionIndex, float anchor = 0.5f, float offset = 0f,
+            float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic, CancellationToken cancellationToken = default)
+        {
+            if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
+            ScrollEasing.Validate(duration, easing, offset);
+            if (!TryGetIndexPosition(positionIndex, anchor, offset, out var position)) return Task.CompletedTask;
+            return MoveToPositionAsync(position, duration, easing, cancellationToken);
+        }
+
+        private bool TryGetIndexPosition(int positionIndex, float anchor, float offset, out float position)
+        {
+            position = 0f;
+            if (DataSource == null) return false;
             EnsureLayout();
             var dataCount = DataSource.GetDataCount();
+            if (dataCount == 0) return false;
             positionIndex = Mathf.Clamp(positionIndex, 0, dataCount - 1);
-            var offset = CellStride * positionIndex + _contentPadding.Start;
-            var position = GetAlignedScrollPosition(offset, _cellSize, Mathf.Clamp01(anchor));
-            SetScrollPosition(position, smooth);
+            var cellOffset = CellStride * positionIndex + _contentPadding.Start;
+            position = GetAlignedScrollPosition(cellOffset, _cellSize, Mathf.Clamp01(anchor)) + ToScrollPosition(offset);
+            return true;
         }
-        
-        public void SetScrollPosition(float position, bool smooth = true)
+
+        public void SetScrollPosition(float position, float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic)
         {
             if (DataSource == null) return;
-            MoveToPosition(position, smooth);
+            MoveToPosition(position, duration, easing);
         }
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SetPositionIndex(int positionIndex, float anchor, bool smooth)
+            => SetPositionIndex(positionIndex, anchor, duration: smooth ? 0.3f : 0f);
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SetPositionIndex(int positionIndex, bool smooth)
+            => SetPositionIndex(positionIndex, duration: smooth ? 0.3f : 0f);
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SetScrollPosition(float position, bool smooth)
+            => SetScrollPosition(position, smooth ? 0.3f : 0f);
     }
 }

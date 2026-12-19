@@ -88,10 +88,34 @@ Call `Refresh()` after changing data to rebind visible cells and recalculate the
 
 ```csharp
 _scroll.Refresh();
-_scroll.SetPositionIndex(20, anchor: 0.5f, smooth: true);
+_scroll.SetPositionIndex(20, anchor: 0.5f, offset: 0f, duration: 0.3f, easing: ScrollEase.OutCubic);
 ```
 
 For lists, `anchor` specifies alignment within the viewport: `0` for the start, `0.5` for the center, and `1` for the end. The target is constrained by the available scroll range.
+
+`duration` is in unscaled seconds; `0` moves immediately. The default is `0.3f` with `ScrollEase.OutCubic`. Other built-in curves are Linear, InQuad, OutQuad, InOutQuad, InCubic, and InOutCubic. For List/Grid, `offset` is added after alignment in RectTransform units: positive values advance toward the end on either axis, then the target is clamped. Carousel supports duration and easing while keeping cells centered, so it has no offset argument.
+
+```csharp
+carousel.SetPositionIndex(3, duration: 0.4f, easing: ScrollEase.InOutCubic);
+carousel.Next(duration: 0.2f);
+carousel.SnapToNearest(duration: 0f);
+```
+
+Dragging and inertia keep their existing physics. Timed navigation uses the common Scroller update without creating a coroutine or delegate for each movement. Legacy `bool smooth` overloads remain with Obsolete warnings; see [API migration](docs/api-migration.md).
+
+`LazyLayoutListScroll` applies index navigation during its next layout update, including `duration: 0f`. Reading `ScrollPosition` immediately after that call still returns the previous position. Await `SetPositionIndexAsync` to wait for destination measurement and alignment to finish.
+
+`SetPositionIndexAsync()` returns a standard `Task` on all five components and accepts the same navigation arguments plus an optional `CancellationToken`.
+
+```csharp
+await _scroll.SetPositionIndexAsync(50, offset: 20f, duration: 0.3f,
+    easing: ScrollEase.OutCubic, cancellationToken: token);
+await carousel.SetPositionIndexAsync(3, duration: 0.3f, cancellationToken: token);
+```
+
+Reaching the destination completes the Task; LazyLayout also waits for its index tracking to resolve. Stopping, another navigation, user interaction, disabling, or replacing the data source cancels the pending Task. Token cancellation is handled on the next Unity update. Awaiting cancellation throws `OperationCanceledException`. Call from the Unity main thread. Async calls allocate a completion source; synchronous navigation does not, and no per-frame waiting Task or coroutine is created.
+
+When the data source is missing or empty, `SetPositionIndexAsync` returns an already completed Task without navigating. A successful await in that case does not indicate arrival at an item.
 
 Set a normalized position without rebinding cells with `SetNormalizedPosition(0f)` for the start or `SetNormalizedPosition(1f)` for the end. After changing data, call `Refresh()` first to update sizes and offsets.
 
@@ -103,7 +127,7 @@ Use `Refresh(normalizedPosition, isRefreshVisibleCells)` to update data and layo
 
 `Refresh(false)` recalculates the layout while retaining visible cells. `Refresh()` also rebinds them. Normalized navigation requires an initialized, finite scroll range; looping carousels have no normalized position.
 
-`CarouselScroll.SnapToNearest()` explicitly animates to the nearest cell; pass `false` to snap immediately. `StopScroll()` holds the current position, including between carousel cells.
+`CarouselScroll.SnapToNearest()` explicitly animates to the nearest cell; pass `duration: 0f` to snap immediately. `StopScroll()` holds the current position, including between carousel cells.
 
 `StopScroll()` remains a supported API and invokes `OnStopScroll()` after stopping. Carousel snapping is a separate operation. See [API migration](docs/api-migration.md).
 
@@ -134,7 +158,7 @@ A reused cell may have displayed a different item. In `SetData`, update all item
 
 ### Carousels
 
-`CarouselScroll` snaps cells to the center and can loop. Navigate with `Next()`, `Prev()`, or `SetPositionIndex(index, smooth)`.
+`CarouselScroll` snaps cells to the center and can loop. Navigate with `Next()`, `Prev()`, or `SetPositionIndex(index, duration, easing)`.
 
 When looping, the position index can be negative or exceed the data count. Use `IDataSource.GetDataIndex(positionIndex)` to map it to a valid data index in **all** index-based data-source methods. `OnSelected` also reports the position index.
 

@@ -1,0 +1,88 @@
+{
+  "baseline_commit": "ece390c26996498e3601ec228fac882a64750117",
+  "current_runtime_sha256": {
+    "Assets/Runtime/BaseScroll.cs": "9cb6166fcb48c9e3d059819df8f6de151cfa6f090b5a9bc5ed9bbfed67fa5cd3",
+    "Assets/Runtime/CarouselScroll.cs": "6eab48ca1ff546e6e079bba9bda0f2efceaa1e54933b62d8952f6840368ced9e",
+    "Assets/Runtime/DataSource.cs": "d1555b9ee55e4986b322f3668be64eabb11700dff75b2b492dc190fe023cba48",
+    "Assets/Runtime/FixedGridScroll.cs": "61d38c0f83dd1b4df0f8faac3005b388eb151628f41f43ff5c8c554253e677d2",
+    "Assets/Runtime/FixedListScroll.cs": "d792b7a066d934b6f1785a3de592f3709d11d31340718631a38cc84fec31e7ef",
+    "Assets/Runtime/LazyLayoutDataSource.cs": "e9398ed67eda58cd2aa7af8242a1008415b3dbb46741fb87e5df57670dda3bb2",
+    "Assets/Runtime/LazyLayoutListScroll.cs": "150d31c73b19d5616522d8780d17cd31de0ee4166523cbfb0e9cc9c21b8e776a",
+    "Assets/Runtime/SizedListScroll.cs": "b3a76c2dd94faf0a0f609fa59d014737fcdc8f87e38de431cede5397043e2652",
+    "Assets/Runtime/Utils/CellViewPool.cs": "f16bbd790e2a34b11c6debaebb95ade617574a2065bf76d05051739848335e74",
+    "Assets/Runtime/Utils/ContentPadding.cs": "925573bd2b491f086bc681b36ff970606ccdbc34868e16b1952377c7908e61c9",
+    "Assets/Runtime/Utils/Extensions.cs": "056acc733918657b44b044d3057d4a2c1afc2d9852627424c2ab9a129674d9f4",
+    "Assets/Runtime/Utils/IndexedDictionary.cs": "6715d4b7061e23d1e4549575d54753be1438064bcc7037858becfcfc4cc31731",
+    "Assets/Runtime/Utils/Range.cs": "e2f5b89ddfe0ce39f5c5f407083ce69e203e635c77b887e889fb0546f6846f91",
+    "Assets/Runtime/Utils/ScrollbarEventDetector.cs": "8206e96e20f85b1e7353fc5cbbc570858334376bdf560128946769adc5189622",
+    "Assets/Runtime/Utils/ScrollEase.cs": "b56cc80ce068dc93853aa922a892e74a42fbc0117085c1a4254b3273b8c87ce7",
+    "Assets/Runtime/Utils/Scroller.cs": "905a5fb25c7f75d5dcfd116a0361cc74bd4ef591574acae11609bad741ea6933",
+    "Assets/Runtime/Utils/ScrollEvent.cs": "a43cad9325aa3bde60d2976364b075d21547f09773aefefbbd3756ce9a4c1330"
+  },
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "unity": "2022.1.25f1",
+    "os": "Windows 11  (10.0.26300) 64bit",
+    "profilerEnabled": false
+  },
+  "method": "14 samples per scenario; CPU order before,after,after,before. Deterministic 60Hz in isolated copies. Allocation event recording in separate runs; unsupported byte counter not used. Rendering and caller await allocations excluded.",
+  "raw_results_local": "Temp\\scroll-performance\\review-verification",
+  "scenarios": 160,
+  "normal_operation_allocation_events_zero": true,
+  "async_allocation_events_per_request": {
+    "CarouselScroll": 3.0,
+    "FixedGridScroll": 3.0,
+    "FixedListScroll": 3.0,
+    "LazyLayoutListScroll": 3.0,
+    "SizedListScroll": 3.0
+  },
+  "retained_cell_differences": [],
+  "normal_bind_differences": [],
+  "tests": {
+    "review-after-editmode": {
+      "id": "2",
+      "testcasecount": "266",
+      "result": "Passed",
+      "total": "266",
+      "passed": "266",
+      "failed": "0",
+      "inconclusive": "0",
+      "skipped": "0",
+      "asserts": "0",
+      "engine-version": "3.5.0.0",
+      "clr-version": "4.0.30319.42000",
+      "start-time": "2026-12-19 10:37:44Z",
+      "end-time": "2026-12-19 10:37:48Z",
+      "duration": "3.5646803"
+    },
+    "review-after-playmode": {
+      "id": "2",
+      "testcasecount": "20",
+      "result": "Passed",
+      "total": "20",
+      "passed": "20",
+      "failed": "0",
+      "inconclusive": "0",
+      "skipped": "0",
+      "asserts": "0",
+      "engine-version": "3.5.0.0",
+      "clr-version": "4.0.30319.42000",
+      "start-time": "2026-12-19 10:39:20Z",
+      "end-time": "2026-12-19 10:39:33Z",
+      "duration": "12.5064541"
+    }
+  },
+  "benchmark_tests": {
+    "after-a": "Passed",
+    "after-allocations": "Passed",
+    "after-b": "Passed",
+    "before-a": "Passed",
+    "before-allocations": "Passed",
+    "before-b": "Passed"
+  },
+  "baseline_selection_checks": [
+    "default resolves to f8e0cd079e26a19159f8ec16e74d5766639c853e",
+    "--baseline ece390c resolves to ece390c26996498e3601ec228fac882a64750117"
+  ],
+  "provenance_note": "Historical results: BaseScroll.cs fingerprint does not match committed revision 5deb1dd. Exact measured source is unconfirmed; these results must not be treated as validation of that commit or the current working tree."
+}

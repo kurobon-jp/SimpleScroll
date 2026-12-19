@@ -88,10 +88,34 @@ public class SimpleListExample : MonoBehaviour, IDataSource
 
 ```csharp
 _scroll.Refresh();
-_scroll.SetPositionIndex(20, anchor: 0.5f, smooth: true);
+_scroll.SetPositionIndex(20, anchor: 0.5f, offset: 0f, duration: 0.3f, easing: ScrollEase.OutCubic);
 ```
 
 リストの`anchor`はViewport内の配置位置です。`0`は先頭、`0.5`は中央、`1`は末尾に合わせます。実際の移動先はスクロール可能な範囲に制限されます。
+
+`duration`はタイムスケールの影響を受けない秒数で、`0`なら即時移動です。既定値は`0.3f`と`ScrollEase.OutCubic`です。ほかにLinear、InQuad、OutQuad、InOutQuad、InCubic、InOutCubicを選べます。List/Gridの`offset`は整列後に加えるRectTransform単位の距離で、正値は縦・横ともコンテンツ末尾方向へ進みます。加算後にスクロール範囲へ制限します。Carouselは中央配置を保ち、durationとイージングに対応します。offset引数はありません。
+
+```csharp
+carousel.SetPositionIndex(3, duration: 0.4f, easing: ScrollEase.InOutCubic);
+carousel.Next(duration: 0.2f);
+carousel.SnapToNearest(duration: 0f);
+```
+
+ドラッグと慣性の物理挙動は維持します。時間指定移動は共通のScrollerで処理し、移動ごとのコルーチンやデリゲートを生成しません。旧`bool smooth`オーバーロードはObsolete警告付きで残します。[API移行ガイド](docs/api-migration.md)を参照してください。
+
+`LazyLayoutListScroll`のindex移動は、`duration: 0f`でも次のレイアウト更新で処理します。呼び出し直後の`ScrollPosition`は移動前の値です。移動先の計測と位置合わせの完了を待つ場合は、`SetPositionIndexAsync`をawaitしてください。
+
+5種すべてで`SetPositionIndexAsync()`を使えます。標準の`Task`を返し、同期APIと同じ移動引数に加えて`CancellationToken`を受け取ります。
+
+```csharp
+await _scroll.SetPositionIndexAsync(50, offset: 20f, duration: 0.3f,
+    easing: ScrollEase.OutCubic, cancellationToken: token);
+await carousel.SetPositionIndexAsync(3, duration: 0.3f, cancellationToken: token);
+```
+
+目的地への到達で完了し、LazyLayoutではindex追従の解決も待ちます。停止、別の移動、ユーザー操作、無効化、データソースの差し替えでは保留中のTaskをキャンセルします。tokenの取消は次のUnity更新で処理し、await時には`OperationCanceledException`になります。Unityのメインスレッドから呼び出してください。完了通知用の割り当ては非同期APIを使う場合だけです。同期移動では割り当てず、フレームごとの待機Taskやコルーチンも生成しません。
+
+データソースが未設定または空の場合、`SetPositionIndexAsync`は移動せず、完了済みのTaskを返します。この場合、awaitが正常終了してもセルに到達したことは意味しません。
 
 セルを再バインドせずに位置だけを変える場合は、先頭なら`SetNormalizedPosition(0f)`、末尾なら`SetNormalizedPosition(1f)`を使います。データ変更後は、先に`Refresh()`でサイズとオフセットを更新してください。
 
@@ -103,7 +127,7 @@ _scroll.Refresh(1f, false); // 表示中のセルを維持し、末尾を指定�
 
 `Refresh(false)`は表示中のセルを維持してレイアウトを再計算し、`Refresh()`は再バインドも行います。正規化位置は、初期化済みの有限スクロール範囲で使います。ループするCarouselには正規化位置がありません。
 
-`CarouselScroll.SnapToNearest()`は最寄りセルの中央へ移動します。`false`を渡すと即時移動します。`StopScroll()`はCarouselでもセルの途中の位置を保持します。
+`CarouselScroll.SnapToNearest()`は最寄りセルの中央へ移動します。`duration: 0f`を渡すと即時移動します。`StopScroll()`はCarouselでもセルの途中の位置を保持します。
 
 `StopScroll()`は正式APIとして維持し、停止後に`OnStopScroll()`を呼びます。Carouselのスナップは別操作です。[API移行ガイド](docs/api-migration.md)を参照してください。
 
@@ -134,7 +158,7 @@ _scroll.Refresh(1f, false); // 表示中のセルを維持し、末尾を指定�
 
 ### カルーセル
 
-`CarouselScroll`はセルを中央にスナップさせ、ループにも対応します。`Next()`、`Prev()`、`SetPositionIndex(index, smooth)`で移動できます。
+`CarouselScroll`はセルを中央にスナップさせ、ループにも対応します。`Next()`、`Prev()`、`SetPositionIndex(index, duration, easing)`で移動できます。
 
 ループ時の位置インデックスは、負数やデータ件数以上になることがあります。インデックスを受け取る**すべてのデータソースメソッド**で、`IDataSource.GetDataIndex(positionIndex)`を使って有効なデータインデックスに変換してください。`OnSelected`が返す値も位置インデックスです。
 
