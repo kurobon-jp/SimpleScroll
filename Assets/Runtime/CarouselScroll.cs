@@ -223,6 +223,7 @@ namespace SimpleScroll
             }
             catch (Exception exception)
             {
+                if (task.IsCanceled) Debug.LogException(exception, this);
                 FailPositionRequest(task, exception);
             }
             return task;

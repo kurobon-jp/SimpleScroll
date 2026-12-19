@@ -757,6 +757,29 @@ namespace SimpleScroll.Tests
             Assert.That(back.Status, Is.EqualTo(TaskStatus.RanToCompletion));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CarouselCanceledSelectionExceptionIsLogged(bool replace)
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            Tick(scroll);
+            Task replacement = null;
+            scroll.OnSelected += index =>
+            {
+                if (index != 5) return;
+                if (replace) replacement = scroll.SetPositionIndexAsync(6, duration: 0f);
+                else scroll.StopScroll();
+                throw new System.InvalidOperationException("selection listener failed");
+            };
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Exception,
+                new System.Text.RegularExpressions.Regex("InvalidOperationException: selection listener failed"));
+            var task = scroll.SetPositionIndexAsync(5);
+            Assert.That(task.IsCanceled, Is.True);
+            if (replace) Assert.That(replacement.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+        }
+
         [Test]
         public void CarouselSelectionExceptionFaultsRequest()
         {
