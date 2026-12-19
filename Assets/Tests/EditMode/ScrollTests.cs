@@ -738,6 +738,39 @@ namespace SimpleScroll.Tests
             Assert.That(_content.localPosition[axis], Is.EqualTo(scroll.ScrollPosition).Within(0.001f));
         }
 
+        [TestCase(0)]
+        [TestCase(1)]
+        public void LazyOffsetMeasuresOffscreenTarget(int axis)
+        {
+            var scroll = Create<LazyLayoutListScroll>(axis);
+            ((RectTransform)_prefab.transform).sizeDelta = new Vector2(40f, 40f);
+            var source = new MeasuredSource { Prefab = _prefab };
+            for (var i = 0; i < 100; i++) source.Add(i);
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            var task = scroll.SetPositionIndexAsync(50, offset: 2000f, duration: 0f);
+            for (var i = 0; i < 10 && !task.IsCompleted; i++) Tick(scroll);
+            Assert.That(source.GetCellViewSize(50), Is.EqualTo(40f));
+            Assert.That(task.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            var back = scroll.SetPositionIndexAsync(0, duration: 0f);
+            for (var i = 0; i < 10 && !back.IsCompleted; i++) Tick(scroll);
+            Assert.That(back.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+        }
+
+        [Test]
+        public void CarouselSelectionExceptionFaultsRequest()
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            Tick(scroll);
+            scroll.OnSelected += _ => throw new System.InvalidOperationException();
+            var task = scroll.SetPositionIndexAsync(5);
+            Assert.That(task.IsFaulted, Is.True);
+            Assert.That(task.Exception.InnerException, Is.TypeOf<System.InvalidOperationException>());
+            Assert.That(scroll.IsIdling, Is.True);
+        }
+
         [Test]
         public void AsyncIndexFaultsIfCellLayoutThrows()
         {

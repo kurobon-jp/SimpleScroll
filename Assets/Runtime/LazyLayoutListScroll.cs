@@ -87,6 +87,10 @@ namespace SimpleScroll
             }
 
             CellViewPool.ReleaseOutOfRange(start, end);
+            // Offset navigation can leave the requested cell outside the viewport.
+            // Measure it explicitly rather than completing against a cached estimate.
+            if (_targetIndex >= 0 && (_targetIndex < start || _targetIndex > end))
+                LayoutCell(_targetIndex, isResized, axis, 0f);
             var sizeDelta = 0f;
             for (var i = start; i <= end; i++)
             {
@@ -129,7 +133,7 @@ namespace SimpleScroll
                 do
                 {
                     sizeDelta = LayoutCell(--start, isResized, axis, sizeDelta, true);
-                } while (DataSource.GetCellViewOffset(start) + sizeDelta > scrollPosition);
+                } while (start > 0 && DataSource.GetCellViewOffset(start) + sizeDelta > scrollPosition);
             }
 
             var visibleStart = start;

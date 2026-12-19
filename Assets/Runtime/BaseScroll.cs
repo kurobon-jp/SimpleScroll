@@ -395,6 +395,13 @@ namespace SimpleScroll
             }
         }
 
+        protected void FailPositionRequest(Task task, Exception exception)
+        {
+            var completion = _positionCompletion;
+            if (completion != null && ReferenceEquals(task, completion.Task))
+                FailPositionRequest(completion, exception);
+        }
+
         private void FailPositionRequest(TaskCompletionSource<bool> completion, Exception exception)
         {
             if (ReferenceEquals(completion, _positionCompletion))

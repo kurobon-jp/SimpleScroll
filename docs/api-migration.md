@@ -121,3 +121,5 @@ StopScroll、SetDataSource、Refreshの両オーバーロード、SetPositionInd
 SetPositionIndexとSetScrollPositionはdurationとeasingによる移動へ移行し、旧bool引数を警告付きで維持する。Carouselのindexはループ上の位置、その他のScrollのindexはデータindexとして扱う。位置指定の単位はRectTransformと同じで、現在の直接座標は縦が正、横が負の方向へ末尾に進む。
 
 Range、VisibleRange、OnVisibleRangeChanged、Repositionは、非連続な可視index表現の置換先が確定するまで非推奨化しない。IndexedDictionaryも1.xでは公開を維持し、内部化は2.0の互換性見直しで判断する。
+
+An untyped `default` as the second argument is ambiguous between the legacy bool and duration overloads. Use `duration: 0f` for immediate movement, or `false` / `default(bool)` for the legacy overload.

@@ -83,5 +83,6 @@
   "baseline_selection_checks": [
     "default resolves to f8e0cd079e26a19159f8ec16e74d5766639c853e",
     "--baseline ece390c resolves to ece390c26996498e3601ec228fac882a64750117"
-  ]
+  ],
+  "provenance_note": "Historical results: BaseScroll.cs fingerprint does not match committed revision 5deb1dd. Exact measured source is unconfirmed; these results must not be treated as validation of that commit or the current working tree."
 }

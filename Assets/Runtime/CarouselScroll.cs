@@ -216,8 +216,15 @@ namespace SimpleScroll
             // Selection and indicator listeners can interrupt before movement starts.
             var task = BeginPositionAsync(cancellationToken, deferStart: true);
             if (task.IsCompleted) return task;
-            SetPositionIndex(positionIndex, true, false, forceNotify: duration == 0f);
-            StartPositionAsync(task, ToScrollPosition(_positionIndex * CellStride), duration, easing);
+            try
+            {
+                SetPositionIndex(positionIndex, true, false, forceNotify: duration == 0f);
+                StartPositionAsync(task, ToScrollPosition(_positionIndex * CellStride), duration, easing);
+            }
+            catch (Exception exception)
+            {
+                FailPositionRequest(task, exception);
+            }
             return task;
         }
 
