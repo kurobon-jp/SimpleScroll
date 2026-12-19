@@ -1,4 +1,6 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -95,7 +97,7 @@ namespace SimpleScroll
             }
 
             _scrollDelta += scrollDelta * Scroller.ScrollSensitivity * 0.01f;
-            SetPositionIndex(_positionIndex - (int)_scrollDelta);
+            SetPositionIndex(_positionIndex - (int)_scrollDelta, true, false);
             Scroller.MoveTo(ToScrollPosition(_positionIndex * CellStride), true);
             _scrollDelta %= 1f;
         }
@@ -111,6 +113,12 @@ namespace SimpleScroll
                 return visibleRange;
             }
 
+            if (isResized)
+            {
+                var selected = _loop ? DataSource.GetDataIndex(_positionIndex) : Mathf.Clamp(_positionIndex, 0, dataCount - 1);
+                UpdateIndicator(selected);
+            }
+
             var axis = Scroller.Axis;
             var scrollPosition = Scroller.ScrollPosition;
             var stride = CellStride;
@@ -123,7 +131,14 @@ namespace SimpleScroll
                 end = Mathf.Min(end, dataCount - 1);
                 if (isResized)
                 {
-                    SetPositionIndex(_positionIndex, false);
+                    var index = Mathf.Clamp(_positionIndex, 0, dataCount - 1);
+                    // Indicators were already updated once for this layout pass above.
+                    if (Scroller.IsIdling) SetPositionIndex(index, false, false, updateIndicator: false);
+                    else
+                    {
+                        SetPositionIndex(index, true, false, updateIndicator: false);
+                        Scroller.SetTargetPosition(ToScrollPosition(_positionIndex * stride));
+                    }
                 }
             }
 
@@ -166,22 +181,54 @@ namespace SimpleScroll
 
         public void Next() => SetPositionIndex(_positionIndex + 1);
         public void Prev() => SetPositionIndex(_positionIndex - 1);
+        public void Next(float duration, ScrollEase easing = ScrollEase.OutCubic)
+            => SetPositionIndex(_positionIndex + 1, duration, easing);
+        public void Prev(float duration, ScrollEase easing = ScrollEase.OutCubic)
+            => SetPositionIndex(_positionIndex - 1, duration, easing);
 
-        /// <summary>Moves to the cell nearest to the current position, independently of stopping.</summary>
-        public void SnapToNearest(bool smooth = true)
+        /// <summary>Moves to the nearest cell center. Duration zero moves immediately.</summary>
+        public void SnapToNearest(float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic)
         {
             if (DataSource == null || DataSource.GetDataCount() == 0) return;
+            ScrollEasing.Validate(duration, easing);
+            EnsureLayout();
             var index = Mathf.RoundToInt(ScrollOffset / CellStride);
-            SetPositionIndex(index, smooth, false);
-            MoveToPosition(ToScrollPosition(_positionIndex * CellStride), smooth);
+            SetPositionIndex(index, true, false);
+            MoveToPosition(ToScrollPosition(_positionIndex * CellStride), duration, easing);
         }
 
-        public void SetPositionIndex(int positionIndex, bool smooth = true)
+        public void SetPositionIndex(int positionIndex, float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic)
         {
-            SetPositionIndex(positionIndex, smooth, smooth);
+            if (DataSource == null || DataSource.GetDataCount() == 0) return;
+            ScrollEasing.Validate(duration, easing);
+            EnsureLayout();
+            SetPositionIndex(positionIndex, true, false);
+            MoveToPosition(ToScrollPosition(_positionIndex * CellStride), duration, easing);
         }
 
-        private void SetPositionIndex(int positionIndex, bool smooth, bool snap)
+        public Task SetPositionIndexAsync(int positionIndex, float duration = 0.3f,
+            ScrollEase easing = ScrollEase.OutCubic, CancellationToken cancellationToken = default)
+        {
+            if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
+            ScrollEasing.Validate(duration, easing);
+            if (DataSource == null || DataSource.GetDataCount() == 0) return Task.CompletedTask;
+            EnsureLayout();
+            var task = BeginPositionAsync(cancellationToken);
+            if (task.IsCompleted) return task;
+            SetPositionIndex(positionIndex, true, false);
+            StartPositionAsync(task, ToScrollPosition(_positionIndex * CellStride), duration, easing);
+            return task;
+        }
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SetPositionIndex(int positionIndex, bool smooth)
+            => SetPositionIndex(positionIndex, smooth ? 0.3f : 0f);
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SnapToNearest(bool smooth)
+            => SnapToNearest(smooth ? 0.3f : 0f);
+
+        private void SetPositionIndex(int positionIndex, bool smooth, bool snap, bool updateIndicator = true)
         {
             if (DataSource == null) return;
             var count = DataSource.GetDataCount();
@@ -194,7 +241,7 @@ namespace SimpleScroll
 
             if (smooth && prev == positionIndex) return;
             _positionIndex = positionIndex;
-            UpdateIndicator(DataSource.GetDataIndex(positionIndex));
+            if (updateIndicator) UpdateIndicator(DataSource.GetDataIndex(positionIndex));
             OnSelected?.Invoke(positionIndex);
             if (!smooth)
             {

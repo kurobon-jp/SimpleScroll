@@ -1,0 +1,31 @@
+{
+  "baseline_commit": "f8e0cd079e26a19159f8ec16e74d5766639c853e",
+  "clock_substitution": "Scroller.Update(Time.unscaledDeltaTime) -> Scroller.Update(1f / 60f), in both isolated BaseScroll copies only",
+  "method": "Unity 2022.1 batch PlayMode, Stopwatch, GC.GetAllocatedBytesForCurrentThread, 7 batch samples, warmed typed delegates",
+  "current_runtime_sha256": {
+    "Assets/Runtime/BaseScroll.cs": "7314d697b70a415aff5fbe81d6f4d50e595a3722f9abb2743fa764a51ec79c42",
+    "Assets/Runtime/CarouselScroll.cs": "7a767128f032d5175a7f7d45bb7ac1e92c7fa83c2a42d86c6d24247013774ffc",
+    "Assets/Runtime/DataSource.cs": "d1555b9ee55e4986b322f3668be64eabb11700dff75b2b492dc190fe023cba48",
+    "Assets/Runtime/FixedGridScroll.cs": "61d38c0f83dd1b4df0f8faac3005b388eb151628f41f43ff5c8c554253e677d2",
+    "Assets/Runtime/FixedListScroll.cs": "d792b7a066d934b6f1785a3de592f3709d11d31340718631a38cc84fec31e7ef",
+    "Assets/Runtime/LazyLayoutDataSource.cs": "e9398ed67eda58cd2aa7af8242a1008415b3dbb46741fb87e5df57670dda3bb2",
+    "Assets/Runtime/LazyLayoutListScroll.cs": "cc2cb38d11dec2056b270f4439192f62ef2b79ecb0a10712b39702730cc6971c",
+    "Assets/Runtime/SizedListScroll.cs": "b3a76c2dd94faf0a0f609fa59d014737fcdc8f87e38de431cede5397043e2652",
+    "Assets/Runtime/Utils/CellViewPool.cs": "f16bbd790e2a34b11c6debaebb95ade617574a2065bf76d05051739848335e74",
+    "Assets/Runtime/Utils/ContentPadding.cs": "925573bd2b491f086bc681b36ff970606ccdbc34868e16b1952377c7908e61c9",
+    "Assets/Runtime/Utils/Extensions.cs": "056acc733918657b44b044d3057d4a2c1afc2d9852627424c2ab9a129674d9f4",
+    "Assets/Runtime/Utils/IndexedDictionary.cs": "6715d4b7061e23d1e4549575d54753be1438064bcc7037858becfcfc4cc31731",
+    "Assets/Runtime/Utils/Range.cs": "e2f5b89ddfe0ce39f5c5f407083ce69e203e635c77b887e889fb0546f6846f91",
+    "Assets/Runtime/Utils/ScrollbarEventDetector.cs": "8206e96e20f85b1e7353fc5cbbc570858334376bdf560128946769adc5189622",
+    "Assets/Runtime/Utils/ScrollEase.cs": "b56cc80ce068dc93853aa922a892e74a42fbc0117085c1a4254b3273b8c87ce7",
+    "Assets/Runtime/Utils/Scroller.cs": "27e5a9398a221ad4d91afd7cb0816dd69f582cd34671d0a350c1d0ea79e34bd1",
+    "Assets/Runtime/Utils/ScrollEvent.cs": "a43cad9325aa3bde60d2976364b075d21547f09773aefefbbd3756ce9a4c1330"
+  },
+  "allocation_measurement": "GC.GetAllocatedBytesForCurrentThread calibration failed (returns zero for known allocations). bytesPerOperation is invalid; use separately recorded GC.Alloc event counts.",
+  "cpu_run_order": [
+    "baseline-a",
+    "current-a",
+    "current-b",
+    "baseline-b"
+  ]
+}

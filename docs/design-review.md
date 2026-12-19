@@ -1,6 +1,6 @@
 # SimpleScrollの設計見直し
 
-使い方のシンプルさと高いパフォーマンスを設計の基準とする。移動管理の重複を解消した後、公開APIとGridの可視セル表現を見直し、その上で対象4種へのoffsetとduration追加を進める。
+使い方のシンプルさと高いパフォーマンスを設計の基準とする。移動管理の重複を解消した後、公開APIとGridの可視セル表現を見直し、ListとGridの4種へoffset・duration・イージングを、Carouselへduration・イージングを提供する。
 
 ## 移動管理
 
@@ -20,6 +20,10 @@ Scrollerが現在位置、目標位置、速度、移動状態を管理する。
 
 実測サイズ40、推定サイズ100の10セルで、Refresh(1f)の最初の計測後にSetPositionIndex(0, smooth: false)で先頭へ戻すと、前方セルを補充するループでindexがマイナス1になり範囲外参照が発生する。前方補充の境界と位置補正を別途修正する。正規化位置の要求保持とは別の未解決課題として扱う。
 
+## 非同期移動の完了管理
+
+SetPositionIndexAsyncは全5種でTaskを返す。BaseScrollが1件の要求を保持し、到達、取消、失敗を既存の更新処理から確定する。LazyLayoutはindex追従が残っているかを通知する。同期移動はTaskを生成せず、非同期の取消はUnityのメインスレッドで処理する。
+
 ## 公開APIと非推奨化の課題
 
 移動管理の変更では、従来のprotected UpdatePositionの引数付きオーバーロードを薄い転送として残し、Obsoleteで引数なしUpdatePositionとMoveToPositionへの移行を案内する。既存の継承コードは警告付きでコンパイルできる。旧APIは1.xでは削除せず、2.0で削除する予定とする。
@@ -30,7 +34,7 @@ StopScrollと停止フックを正式APIとして維持し、SnapToNearestとSet
 | --- | --- |
 | SetPositionIndex | indexがデータindexなのか表示位置なのかを明確にする。Carouselのループ位置との違いも定義する |
 | SetScrollPosition | index指定と同じ移動管理を使い、直接位置指定の単位と符号を定義する |
-| smooth引数 | duration追加時に即時移動と時間指定へ整理する。現在の追従係数を秒数へ直接変換しない |
+| smooth引数 | durationとeasingへ置換済み。旧boolは警告付き転送として残し、trueは0.3秒のOutCubic、falseは即時移動へ対応する |
 | StopScroll | 正式APIとして維持し、停止後にOnStopScrollを呼ぶ。CarouselのスナップはSnapToNearestで明示する |
 | Refreshのオーバーロード | 位置指定付きRefresh、Refresh(bool)、SetNormalizedPositionを用途別の正式APIとして維持する。更新と表示位置の指定を一度に行えるようにする |
 | VisibleRangeとOnVisibleRangeChanged | 非連続の可視indexを正確に扱うAPIへ移行する |
@@ -67,5 +71,5 @@ StopScrollと停止フックを正式APIとして維持し、SnapToNearestとSet
 1. 移動と停止の責務を整理し、回帰テストを通す。
 2. 停止・スナップ・正規化位置のAPI分離と、1.xでの警告付き互換維持、2.0での旧API削除を移行方針とする。
 3. 可視index表現とプールを見直し、Gridの並び順切り替えに対応する。
-4. Carouselを除く4種へoffsetとdurationを追加する。
+4. List/Gridの4種にoffset・duration・イージングを、Carouselにduration・イージングを実装。Carouselは中央配置を維持する。
 5. サンプル、README、移行例、性能測定を更新する。

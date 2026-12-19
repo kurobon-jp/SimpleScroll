@@ -1,4 +1,6 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -14,7 +16,11 @@ namespace SimpleScroll
 
         private int _targetIndex = -1;
         private float _targetAnchor;
-        private bool _targetSmooth;
+        private float _targetOffset;
+        private float _targetDuration;
+        private ScrollEase _targetEasing;
+        private bool _targetStarted;
+        private uint _indexRequestVersion;
 
         public ContentPadding ContentPadding
         {
@@ -44,8 +50,11 @@ namespace SimpleScroll
 
         protected override void OnScrollInterrupted()
         {
+            unchecked { _indexRequestVersion++; }
             _targetIndex = -1;
         }
+
+        protected override bool HasPendingPositionRequest => _targetIndex >= 0;
 
         protected override void PrepareScroll()
         {
@@ -97,23 +106,18 @@ namespace SimpleScroll
             {
                 var size = DataSource.GetCellViewSize(_targetIndex);
                 offset = DataSource.GetCellViewOffset(_targetIndex);
-                var targetPosition = ClampPosition(GetAlignedScrollPosition(offset, size, _targetAnchor));
-                if (Mathf.Abs(targetPosition - Scroller.ScrollPosition) < 1f)
+                var targetPosition = ClampPosition(GetAlignedScrollPosition(offset, size, _targetAnchor) + ToScrollPosition(_targetOffset));
+                var version = _indexRequestVersion;
+                if (!_targetStarted)
                 {
-                    Scroller.MoveTo(targetPosition, false);
+                    _targetStarted = true;
+                    Scroller.ScrollTo(targetPosition, _targetDuration, _targetEasing);
+                }
+                else if (Scroller.IsSnapping) Scroller.SetTargetPosition(targetPosition);
+                else Scroller.ScrollTo(targetPosition, 0f, _targetEasing);
+                if (version == _indexRequestVersion && Scroller.IsIdling &&
+                    Mathf.Abs(targetPosition - Scroller.ScrollPosition) < 0.001f)
                     _targetIndex = -1;
-                }
-                else
-                {
-                    if (!_targetSmooth)
-                    {
-                        Scroller.MoveTo(targetPosition, false);
-                    }
-                    else
-                    {
-                        Scroller.SetTargetPosition(targetPosition);
-                    }
-                }
             }
 
             scrollPosition = ScrollOffset;
@@ -186,16 +190,44 @@ namespace SimpleScroll
             return sizeDelta;
         }
 
-        public void SetPositionIndex(int positionIndex, float anchor = 0.5f, bool smooth = true)
+        public void SetPositionIndex(int positionIndex, float anchor = 0.5f, float offset = 0f, float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic)
         {
             if (DataSource == null) return;
+            ScrollEasing.Validate(duration, easing, offset);
             StopScroll();
+            SetIndexRequest(positionIndex, anchor, offset, duration, easing);
+        }
+
+        public Task SetPositionIndexAsync(int positionIndex, float anchor = 0.5f, float offset = 0f,
+            float duration = 0.3f, ScrollEase easing = ScrollEase.OutCubic, CancellationToken cancellationToken = default)
+        {
+            if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
+            ScrollEasing.Validate(duration, easing, offset);
+            if (DataSource == null || DataSource.GetDataCount() == 0) return Task.CompletedTask;
+            var task = BeginPositionAsync(cancellationToken);
+            if (!task.IsCompleted) SetIndexRequest(positionIndex, anchor, offset, duration, easing);
+            return task;
+        }
+
+        private void SetIndexRequest(int positionIndex, float anchor, float offset, float duration, ScrollEase easing)
+        {
             var dataCount = DataSource.GetDataCount();
             if (dataCount == 0) return;
             positionIndex = Mathf.Clamp(positionIndex, 0, dataCount - 1);
             _targetIndex = positionIndex;
             _targetAnchor = anchor;
-            _targetSmooth = smooth;
+            _targetOffset = offset;
+            _targetDuration = duration;
+            _targetEasing = easing;
+            _targetStarted = false;
         }
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SetPositionIndex(int positionIndex, float anchor, bool smooth)
+            => SetPositionIndex(positionIndex, anchor, duration: smooth ? 0.3f : 0f);
+
+        [Obsolete("Use duration: 0f for an immediate move, or specify a positive duration and easing.")]
+        public void SetPositionIndex(int positionIndex, bool smooth)
+            => SetPositionIndex(positionIndex, duration: smooth ? 0.3f : 0f);
     }
 }

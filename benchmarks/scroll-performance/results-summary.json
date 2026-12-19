@@ -1,0 +1,54 @@
+{
+  "baseline": "f8e0cd079e26a19159f8ec16e74d5766639c853e",
+  "runtime": {
+    "unity": "2022.1.25f1",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "os": "Windows 11  (10.0.26300) 64bit",
+    "profilerEnabled": false
+  },
+  "method": {
+    "clock": "1/60 second, substituted only in isolated benchmark projects",
+    "samples": "ABBA order, seven batch samples per process; median of 14 samples",
+    "counts": [
+      100,
+      10000
+    ],
+    "viewport": "600 x 600",
+    "cell": "100 x 100; lazy measured-size case 40 x 40",
+    "axes": [
+      "horizontal",
+      "vertical"
+    ],
+    "scope": "current uncommitted Runtime changes versus merged HEAD; samples and tests excluded",
+    "allocation": "separate GC.Alloc event recorder, calibrated with ten known allocations; byte counter unsupported",
+    "excluded": [
+      "real Canvas/text rendering",
+      "GPU",
+      "IL2CPP/device profiling",
+      "cold scene/object/data-source setup",
+      "caller await state machine and synchronization-context continuation costs"
+    ]
+  },
+  "matched_work_validation": {
+    "steady_retained_cells": "equal baseline/current",
+    "steady_bind_counts": "equal baseline/current",
+    "normal_operation_allocations": "0 GC.Alloc events; both variants",
+    "async_allocations": "7 GC.Alloc events per request in all five components"
+  },
+  "caveats": [
+    "Smooth move completion totals are not equivalent work: old convergence-based duration versus fixed 0.3-second movement. Do not interpret totals as equivalent speedup.",
+    "Loop Carousel cold baseline omitted indicator creation (bug); current creates correct count.",
+    "LazyLayout retained pooled cells after large jumps (up to 465) in both variants; this is existing behavior, not introduced by current changes.",
+    "Editor batch microbenchmarks have noise; CSV includes interquartile ranges."
+  ],
+  "validation": {
+    "allocation-calibration": "Passed",
+    "baseline-a": "Passed",
+    "baseline-allocations": "Passed",
+    "baseline-b": "Passed",
+    "current-a": "Passed",
+    "current-allocations": "Passed",
+    "current-b": "Passed",
+    "request-overhead": "Passed"
+  }
+}

@@ -1,0 +1,1 @@
+thread=0 recorder=700 count=10 valid=True
