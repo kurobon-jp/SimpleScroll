@@ -193,7 +193,7 @@ namespace SimpleScroll
             ScrollEasing.Validate(duration, easing);
             EnsureLayout();
             var index = Mathf.RoundToInt(ScrollOffset / CellStride);
-            SetPositionIndex(index, true, false);
+            SetPositionIndex(index, true, false, forceNotify: duration == 0f);
             MoveToPosition(ToScrollPosition(_positionIndex * CellStride), duration, easing);
         }
 
@@ -202,7 +202,7 @@ namespace SimpleScroll
             if (DataSource == null || DataSource.GetDataCount() == 0) return;
             ScrollEasing.Validate(duration, easing);
             EnsureLayout();
-            SetPositionIndex(positionIndex, true, false);
+            SetPositionIndex(positionIndex, true, false, forceNotify: duration == 0f);
             MoveToPosition(ToScrollPosition(_positionIndex * CellStride), duration, easing);
         }
 
@@ -213,9 +213,10 @@ namespace SimpleScroll
             ScrollEasing.Validate(duration, easing);
             if (DataSource == null || DataSource.GetDataCount() == 0) return Task.CompletedTask;
             EnsureLayout();
-            var task = BeginPositionAsync(cancellationToken);
+            // Selection and indicator listeners can interrupt before movement starts.
+            var task = BeginPositionAsync(cancellationToken, deferStart: true);
             if (task.IsCompleted) return task;
-            SetPositionIndex(positionIndex, true, false);
+            SetPositionIndex(positionIndex, true, false, forceNotify: duration == 0f);
             StartPositionAsync(task, ToScrollPosition(_positionIndex * CellStride), duration, easing);
             return task;
         }
@@ -228,7 +229,8 @@ namespace SimpleScroll
         public void SnapToNearest(bool smooth)
             => SnapToNearest(smooth ? 0.3f : 0f);
 
-        private void SetPositionIndex(int positionIndex, bool smooth, bool snap, bool updateIndicator = true)
+        private void SetPositionIndex(int positionIndex, bool smooth, bool snap, bool updateIndicator = true,
+            bool forceNotify = false)
         {
             if (DataSource == null) return;
             var count = DataSource.GetDataCount();
@@ -239,7 +241,7 @@ namespace SimpleScroll
                 positionIndex = Mathf.Clamp(positionIndex, 0, count - 1);
             }
 
-            if (smooth && prev == positionIndex) return;
+            if (smooth && prev == positionIndex && !forceNotify) return;
             _positionIndex = positionIndex;
             if (updateIndicator) UpdateIndicator(DataSource.GetDataIndex(positionIndex));
             OnSelected?.Invoke(positionIndex);

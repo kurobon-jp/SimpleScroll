@@ -113,7 +113,14 @@ namespace SimpleScroll
         internal void Initialize(float scrollSize = float.PositiveInfinity)
         {
             ScrollSize = Mathf.Max(0f, scrollSize);
-            ScrollPosition = ClampPosition(ScrollPosition);
+            var position = ClampPosition(ScrollPosition);
+            if (_duration > 0f && position != ScrollPosition)
+            {
+                _startPosition = position;
+                _duration -= _elapsed;
+                _elapsed = 0f;
+            }
+            ScrollPosition = position;
             if (IsIdling) _targetPosition = ScrollPosition;
             else SetTargetPosition(_targetPosition);
             _stateChanged = true;

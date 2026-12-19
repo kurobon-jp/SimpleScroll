@@ -30,6 +30,7 @@ namespace SimpleScroll
         private uint _normalizedRequestVersion;
         private TaskCompletionSource<bool> _positionCompletion;
         private CancellationToken _positionCancellation;
+        private bool _positionStartPending;
         private ScrollbarEventDetector _scrollbarEventDetector;
 
         internal Scroller Scroller
@@ -186,10 +187,10 @@ namespace SimpleScroll
 
         protected void UpdatePosition()
         {
-            var completion = _positionCompletion;
             try { UpdatePositionCore(); }
             catch (Exception exception)
             {
+                var completion = _positionCompletion;
                 if (completion != null) FailPositionRequest(completion, exception);
                 throw;
             }
@@ -230,7 +231,7 @@ namespace SimpleScroll
 
             Scroller.NotifyScrollStateChanged();
             if (completion != null && ReferenceEquals(completion, _positionCompletion) &&
-                Scroller.IsIdling && !HasPendingPositionRequest)
+                !_positionStartPending && Scroller.IsIdling && !HasPendingPositionRequest)
                 EndPositionRequest(true);
         }
 
@@ -328,7 +329,7 @@ namespace SimpleScroll
         private void InterruptScroll()
         {
             if (_positionCompletion != null)
-                EndPositionRequest(Scroller.IsIdling && !HasPendingPositionRequest);
+                EndPositionRequest(!_positionStartPending && Scroller.IsIdling && !HasPendingPositionRequest);
             unchecked { _normalizedRequestVersion++; }
             _normalizedPosition = float.NaN;
             OnScrollInterrupted();
@@ -342,7 +343,7 @@ namespace SimpleScroll
         protected virtual bool HasPendingPositionRequest => false;
 
         // Only async calls allocate a completion source. Cancellation is polled on the Unity thread.
-        protected Task BeginPositionAsync(CancellationToken cancellationToken)
+        protected Task BeginPositionAsync(CancellationToken cancellationToken, bool deferStart = false)
         {
             if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
             if (!isActiveAndEnabled)
@@ -360,6 +361,7 @@ namespace SimpleScroll
                     _positionCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             }
             _positionCancellation = cancellationToken;
+            _positionStartPending = deferStart;
             return _positionCompletion.Task;
         }
 
@@ -382,6 +384,7 @@ namespace SimpleScroll
             }
             try
             {
+                _positionStartPending = false;
                 Scroller.ScrollTo(position, duration, easing);
                 if (ReferenceEquals(completion, _positionCompletion) && Scroller.IsIdling && !HasPendingPositionRequest)
                     EndPositionRequest(true);
@@ -398,6 +401,7 @@ namespace SimpleScroll
             {
                 _positionCompletion = null;
                 _positionCancellation = default;
+                _positionStartPending = false;
                 Scroller.Stop();
                 InterruptScroll();
             }
@@ -410,6 +414,7 @@ namespace SimpleScroll
             var cancellation = _positionCancellation;
             _positionCompletion = null;
             _positionCancellation = default;
+            _positionStartPending = false;
             if (completed && !cancellation.IsCancellationRequested) completion.TrySetResult(true);
             else completion.TrySetCanceled(cancellation);
         }

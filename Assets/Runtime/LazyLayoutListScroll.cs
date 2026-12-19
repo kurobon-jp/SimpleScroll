@@ -102,11 +102,15 @@ namespace SimpleScroll
                 Scroller.ShiftPosition(sizeDelta);
             }
 
+            var requestVersion = _indexRequestVersion;
+            var canCompleteIndex = false;
             if (_targetIndex >= 0)
             {
                 var size = DataSource.GetCellViewSize(_targetIndex);
                 offset = DataSource.GetCellViewOffset(_targetIndex);
                 var targetPosition = ClampPosition(GetAlignedScrollPosition(offset, size, _targetAnchor) + ToScrollPosition(_targetOffset));
+                // A jump must get a layout pass at its destination before it can complete.
+                var wasAtTarget = Mathf.Abs(targetPosition - Scroller.ScrollPosition) < 0.001f;
                 var version = _indexRequestVersion;
                 if (!_targetStarted)
                 {
@@ -115,9 +119,7 @@ namespace SimpleScroll
                 }
                 else if (Scroller.IsSnapping) Scroller.SetTargetPosition(targetPosition);
                 else Scroller.ScrollTo(targetPosition, 0f, _targetEasing);
-                if (version == _indexRequestVersion && Scroller.IsIdling &&
-                    Mathf.Abs(targetPosition - Scroller.ScrollPosition) < 0.001f)
-                    _targetIndex = -1;
+                canCompleteIndex = version == _indexRequestVersion && wasAtTarget && Scroller.IsIdling;
             }
 
             scrollPosition = ScrollOffset;
@@ -142,6 +144,15 @@ namespace SimpleScroll
             visibleRange = new Range(visibleStart, visibleEnd);
             Scroller.ShiftPosition(-sizeDelta);
             Content.SetLocalPosition(Scroller.ScrollPosition, axis);
+
+            // Backfilling can measure more cells and change the aligned destination again.
+            if (canCompleteIndex && requestVersion == _indexRequestVersion && _targetIndex >= 0 && Scroller.IsIdling)
+            {
+                var size = DataSource.GetCellViewSize(_targetIndex);
+                offset = DataSource.GetCellViewOffset(_targetIndex);
+                var target = ClampPosition(GetAlignedScrollPosition(offset, size, _targetAnchor) + ToScrollPosition(_targetOffset));
+                if (Mathf.Abs(target - Scroller.ScrollPosition) < 0.001f) _targetIndex = -1;
+            }
             
             return visibleRange;
         }

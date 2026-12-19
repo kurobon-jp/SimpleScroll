@@ -1,4 +1,5 @@
 """Prepare baseline/current isolated projects. Requires the repository's installed Unity editor."""
+import argparse
 import hashlib
 import io
 import json
@@ -9,7 +10,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "Temp" / "scroll-performance"
-BASELINE = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--baseline", default="f8e0cd079e26a19159f8ec16e74d5766639c853e",
+                    help="Git revision to compare against (defaults to the recorded pre-change runtime)")
+args = parser.parse_args()
+BASELINE = subprocess.check_output(["git", "rev-parse", "--verify", args.baseline + "^{commit}"], cwd=ROOT).decode().strip()
 runtime_archive = subprocess.check_output(["git", "archive", "--format=zip", BASELINE, "Assets/Runtime"], cwd=ROOT)
 harness = (Path(__file__).parent / "ScrollPerformanceComparison.cs").read_text(encoding="utf-8")
 manifest = {

@@ -163,6 +163,34 @@ namespace SimpleScroll.Tests
         }
 
         [UnityTest]
+        public IEnumerator SelectionCallbackCanDisableOrReplaceDataBeforeAsyncMovementStarts()
+        {
+            foreach (var replaceSource in new[] { false, true })
+            {
+                var scroll = Create(1, false);
+                yield return null;
+                var interrupted = false;
+                scroll.OnSelected += index =>
+                {
+                    if (index != 3 || interrupted) return;
+                    interrupted = true;
+                    if (replaceSource) scroll.SetDataSource(new Source { Prefab = _prefab });
+                    else scroll.enabled = false;
+                };
+                var pending = scroll.SetPositionIndexAsync(3, duration: 1f);
+                Assert.That(pending.IsCanceled, Is.True);
+                Assert.That(scroll.ScrollPosition, Is.EqualTo(0f));
+                yield return null;
+                Assert.That(pending.IsCanceled, Is.True);
+                // A new source can independently reposition its retained selection during Refresh.
+                if (!replaceSource) Assert.That(scroll.ScrollPosition, Is.EqualTo(0f));
+                Object.Destroy(_root);
+                Object.Destroy(_prefab);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator ImmediateNavigationRemainsAtTargetOnBothAxes()
         {
             foreach (var axis in new[] { 0, 1 })

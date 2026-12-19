@@ -94,6 +94,25 @@ namespace SimpleScroll.Tests
 
         [TestCase(0)]
         [TestCase(1)]
+        public void TimedMovementRebasesAfterExtentClampsItsPosition(int axis)
+        {
+            Create(axis);
+            var direction = axis == 0 ? -1f : 1f;
+            Call("MoveTo", 800f * direction, false);
+            Call("ScrollTo", 100f * direction, 1f, ScrollEase.Linear);
+            Call("Update", 0.25f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(625f * direction));
+            Call("Initialize", 500f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(500f * direction));
+            Call("Update", 0.1f);
+            Assert.That((float)Get("ScrollPosition") * direction, Is.EqualTo(446.6667f).Within(0.001f));
+            Call("Update", 0.65f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(100f * direction));
+            Assert.That(Get("IsIdling"), Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
         public void TimedMovementCanShiftStopAndRestart(int axis)
         {
             Create(axis);

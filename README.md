@@ -103,6 +103,8 @@ carousel.SnapToNearest(duration: 0f);
 
 Dragging and inertia keep their existing physics. Timed navigation uses the common Scroller update without creating a coroutine or delegate for each movement. Legacy `bool smooth` overloads remain with Obsolete warnings; see [API migration](docs/api-migration.md).
 
+`LazyLayoutListScroll` applies index navigation during its next layout update, including `duration: 0f`. Reading `ScrollPosition` immediately after that call still returns the previous position. Await `SetPositionIndexAsync` to wait for destination measurement and alignment to finish.
+
 `SetPositionIndexAsync()` returns a standard `Task` on all five components and accepts the same navigation arguments plus an optional `CancellationToken`.
 
 ```csharp
@@ -112,6 +114,8 @@ await carousel.SetPositionIndexAsync(3, duration: 0.3f, cancellationToken: token
 ```
 
 Reaching the destination completes the Task; LazyLayout also waits for its index tracking to resolve. Stopping, another navigation, user interaction, disabling, or replacing the data source cancels the pending Task. Token cancellation is handled on the next Unity update. Awaiting cancellation throws `OperationCanceledException`. Call from the Unity main thread. Async calls allocate a completion source; synchronous navigation does not, and no per-frame waiting Task or coroutine is created.
+
+When the data source is missing or empty, `SetPositionIndexAsync` returns an already completed Task without navigating. A successful await in that case does not indicate arrival at an item.
 
 Set a normalized position without rebinding cells with `SetNormalizedPosition(0f)` for the start or `SetNormalizedPosition(1f)` for the end. After changing data, call `Refresh()` first to update sizes and offsets.
 
