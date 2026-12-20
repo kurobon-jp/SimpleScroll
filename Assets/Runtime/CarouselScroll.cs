@@ -19,6 +19,7 @@ namespace SimpleScroll
         private int _cellCount;
         private int _positionIndex;
         private float _scrollDelta;
+        private uint _selectionVersion;
 
         private float CellStride => _cellSize + _space;
 
@@ -54,6 +55,16 @@ namespace SimpleScroll
 
         public event Action<int> OnSelected;
         public event Action<RectTransform, int, float> OnReposition;
+
+        protected override void OnScrollInterrupted()
+        {
+            unchecked { _selectionVersion++; }
+        }
+
+        protected override void PrepareScroll()
+        {
+            if (!_loop && _positionIndex >= DataSource.GetDataCount()) StopScroll();
+        }
 
         protected override float GetScrollSize()
         {
@@ -241,8 +252,9 @@ namespace SimpleScroll
             bool forceNotify = false)
         {
             if (DataSource == null) return;
+            var version = ++_selectionVersion;
             var count = DataSource.GetDataCount();
-            if (count == 0) return;
+            if (version != _selectionVersion || count == 0) return;
             var prev = _positionIndex;
             if (!_loop)
             {
@@ -252,7 +264,9 @@ namespace SimpleScroll
             if (smooth && prev == positionIndex && !forceNotify) return;
             _positionIndex = positionIndex;
             if (updateIndicator) UpdateIndicator(DataSource.GetDataIndex(positionIndex));
+            if (version != _selectionVersion) return;
             OnSelected?.Invoke(positionIndex);
+            if (version != _selectionVersion) return;
             if (!smooth)
             {
                 MoveToPosition(ToScrollPosition(positionIndex * CellStride), false);

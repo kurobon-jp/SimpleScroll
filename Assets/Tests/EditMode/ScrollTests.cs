@@ -42,7 +42,12 @@ namespace SimpleScroll.Tests
             public readonly Dictionary<int, GameObject> Cells = new();
             public int BindCount;
             public float[] Sizes;
-            public int GetDataCount() => Count;
+            public System.Action OnCount;
+            public int GetDataCount()
+            {
+                OnCount?.Invoke();
+                return Count;
+            }
             public GameObject GetCellView(int index) => Prefab;
             public int GetCellViewType(int index) => 0;
             public float GetCellViewSize(int index)
@@ -755,6 +760,58 @@ namespace SimpleScroll.Tests
             var back = scroll.SetPositionIndexAsync(0, duration: 0f);
             for (var i = 0; i < 10 && !back.IsCompleted; i++) Tick(scroll);
             Assert.That(back.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+        }
+
+        [Test]
+        public void CarouselCountCallbackCannotOverwriteReplacementSelection()
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            var source = new Source { Prefab = _prefab };
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            Task replacement = null;
+            var pendingStart = typeof(BaseScroll<IDataSource>).GetField("_positionStartPending",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            source.OnCount = () =>
+            {
+                if (!(bool)pendingStart.GetValue(scroll)) return;
+                source.OnCount = null;
+                replacement = scroll.SetPositionIndexAsync(6, duration: 1f);
+            };
+            var first = scroll.SetPositionIndexAsync(5);
+            Assert.That(first.IsCanceled, Is.True);
+            Assert.That(replacement.IsCompleted, Is.False);
+            Assert.That(typeof(CarouselScroll).GetField("_positionIndex", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetValue(scroll), Is.EqualTo(6));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CarouselShrinkCancelsRemovedDestinationAndPreservesListenerMove(bool listenerMove)
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            var source = new Source { Prefab = _prefab };
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            Task original = null;
+            if (listenerMove) scroll.SetPositionIndex(8, duration: 0f);
+            else original = scroll.SetPositionIndexAsync(8, duration: 1f);
+            source.Count = 5;
+            Task replacement = null;
+            if (listenerMove) scroll.OnSelected += index =>
+            {
+                if (index == 4) replacement = scroll.SetPositionIndexAsync(2, duration: 1f);
+            };
+            scroll.Refresh();
+            Tick(scroll);
+            if (listenerMove)
+            {
+                Assert.That(replacement, Is.Not.Null);
+                Assert.That(replacement.IsCompleted, Is.False);
+            }
+            else Assert.That(original.IsCanceled, Is.True);
         }
 
         [TestCase(false)]
