@@ -22,6 +22,149 @@ namespace SimpleScroll.Tests
         private void Set(string name, object value) => ScrollerType.GetProperty(name, InternalInstance).SetValue(_scroller, value);
         private object Call(string name, params object[] args) => ScrollerType.GetMethod(name, InternalInstance).Invoke(_scroller, args);
 
+        [TestCase(0, ScrollEase.Linear, 0.25f)]
+        [TestCase(1, ScrollEase.Linear, 0.25f)]
+        [TestCase(0, ScrollEase.InQuad, 0.0625f)]
+        [TestCase(1, ScrollEase.InQuad, 0.0625f)]
+        [TestCase(0, ScrollEase.OutQuad, 0.4375f)]
+        [TestCase(1, ScrollEase.OutQuad, 0.4375f)]
+        [TestCase(0, ScrollEase.InOutQuad, 0.125f)]
+        [TestCase(1, ScrollEase.InOutQuad, 0.125f)]
+        [TestCase(0, ScrollEase.InCubic, 0.015625f)]
+        [TestCase(1, ScrollEase.InCubic, 0.015625f)]
+        [TestCase(0, ScrollEase.OutCubic, 0.578125f)]
+        [TestCase(1, ScrollEase.OutCubic, 0.578125f)]
+        [TestCase(0, ScrollEase.InOutCubic, 0.0625f)]
+        [TestCase(1, ScrollEase.InOutCubic, 0.0625f)]
+        public void TimedMovementUsesEasingAndFinishesAtRequestedTime(int axis, ScrollEase easing, float quarter)
+        {
+            Create(axis);
+            var direction = axis == 0 ? -1f : 1f;
+            Call("ScrollTo", 800f * direction, 1f, easing);
+            Call("Update", 0f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(0f));
+            Call("Update", 0.25f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(800f * direction * quarter).Within(0.001f));
+            Call("Update", 0.5f);
+            Assert.That(Get("IsSnapping"), Is.True);
+            Call("Update", 0.25f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(800f * direction));
+            Assert.That(Get("IsIdling"), Is.True);
+        }
+
+        [Test]
+        public void VerySmallTimedMoveStillHonorsDuration()
+        {
+            Create(1);
+            Call("ScrollTo", 0.0001f, 1f, ScrollEase.Linear);
+            Call("Update", 0.25f);
+            Assert.That(Get("IsSnapping"), Is.True);
+            Assert.That((float)Get("ScrollPosition"), Is.EqualTo(0.000025f).Within(0.0000001f));
+            Call("Update", 0.75f);
+            Assert.That(Get("IsIdling"), Is.True);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(0.0001f));
+        }
+
+        [Test]
+        public void UndefinedEasingDoesNotCancelCurrentMovement()
+        {
+            Create(1);
+            Call("ScrollTo", 800f, 1f, ScrollEase.Linear);
+            var exception = Assert.Throws<TargetInvocationException>(() => Call("ScrollTo", 100f, 1f, (ScrollEase)999));
+            Assert.That(exception.InnerException, Is.TypeOf<ArgumentOutOfRangeException>());
+            Assert.That(Get("TargetPosition"), Is.EqualTo(800f));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void TimedRetargetingKeepsTheOriginalDeadline(int axis)
+        {
+            Create(axis);
+            var direction = axis == 0 ? -1f : 1f;
+            Call("ScrollTo", 800f * direction, 1f, ScrollEase.Linear);
+            Call("Update", 0.25f);
+            Call("SetTargetPosition", 600f * direction);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(200f * direction));
+            Call("Update", 0.25f);
+            Assert.That(Get("IsSnapping"), Is.True);
+            Call("Update", 0.5f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(600f * direction));
+            Assert.That(Get("IsIdling"), Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void TimedMovementRebasesAfterExtentClampsItsPosition(int axis)
+        {
+            Create(axis);
+            var direction = axis == 0 ? -1f : 1f;
+            Call("MoveTo", 800f * direction, false);
+            Call("ScrollTo", 100f * direction, 1f, ScrollEase.Linear);
+            Call("Update", 0.25f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(625f * direction));
+            Call("Initialize", 500f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(500f * direction));
+            Call("Update", 0.1f);
+            Assert.That((float)Get("ScrollPosition") * direction, Is.EqualTo(446.6667f).Within(0.001f));
+            Call("Update", 0.65f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(100f * direction));
+            Assert.That(Get("IsIdling"), Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void TimedMovementCanShiftStopAndRestart(int axis)
+        {
+            Create(axis);
+            var direction = axis == 0 ? -1f : 1f;
+            Call("ScrollTo", 800f * direction, 1f, ScrollEase.Linear);
+            Call("Update", 0.25f);
+            Call("ShiftPosition", 50f * direction);
+            Call("Update", 0.25f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(450f * direction).Within(0.001f));
+            Call("Stop");
+            Call("Update", 10f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(450f * direction).Within(0.001f));
+            Call("ScrollTo", 600f * direction, 0f, ScrollEase.Linear);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(600f * direction));
+            Assert.That(Get("IsIdling"), Is.True);
+        }
+
+        [TestCase(-1f)]
+        [TestCase(float.NaN)]
+        [TestCase(float.PositiveInfinity)]
+        public void InvalidDurationDoesNotCancelCurrentMovement(float duration)
+        {
+            Create(1);
+            Call("ScrollTo", 800f, 1f, ScrollEase.Linear);
+            var exception = Assert.Throws<TargetInvocationException>(() => Call("ScrollTo", 100f, duration, ScrollEase.Linear));
+            Assert.That(exception.InnerException, Is.TypeOf<ArgumentOutOfRangeException>());
+            Assert.That(Get("TargetPosition"), Is.EqualTo(800f));
+            Assert.That(Get("IsSnapping"), Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void TimedCompletionListenerCanStartTheNextMove(int axis)
+        {
+            Create(axis);
+            var direction = axis == 0 ? -1f : 1f;
+            var change = new ScrollEvent();
+            ScrollerType.GetField("_onValueChanged", InternalInstance).SetValue(_scroller, change);
+            change.AddListener(value =>
+            {
+                if (value != 400f * direction) return;
+                Assert.That(Get("IsIdling"), Is.True);
+                Call("ScrollTo", 800f * direction, 1f, ScrollEase.Linear);
+            });
+            Call("ScrollTo", 400f * direction, 1f, ScrollEase.Linear);
+            Call("Update", 1f);
+            Assert.That(Get("TargetPosition"), Is.EqualTo(800f * direction));
+            Assert.That(Get("IsSnapping"), Is.True);
+            Call("Update", 1f);
+            Assert.That(Get("ScrollPosition"), Is.EqualTo(800f * direction));
+        }
+
         [TestCase(0, ScrollState.Snapping)]
         [TestCase(1, ScrollState.Snapping)]
         [TestCase(0, ScrollState.Coasting)]

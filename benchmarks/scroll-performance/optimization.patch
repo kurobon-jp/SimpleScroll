@@ -1,0 +1,28 @@
+--- a/Assets/Runtime/BaseScroll.cs
++++ b/Assets/Runtime/BaseScroll.cs
+@@ -346 +346,9 @@
+-            _positionCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
++            // This task is a promise, with no delegate to run in the producer's context.
++            // Awaiters capture their own context; avoid capturing it again for the promise.
++            if (ExecutionContext.IsFlowSuppressed())
++                _positionCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
++            else
++            {
++                using (ExecutionContext.SuppressFlow())
++                    _positionCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
++            }
+--- a/Assets/Runtime/CarouselScroll.cs
++++ b/Assets/Runtime/CarouselScroll.cs
+@@ -135 +135,2 @@
+-                    if (Scroller.IsIdling) SetPositionIndex(index, false, false);
++                    // Indicators were already updated once for this layout pass above.
++                    if (Scroller.IsIdling) SetPositionIndex(index, false, false, updateIndicator: false);
+@@ -138 +139 @@
+-                        SetPositionIndex(index, true, false);
++                        SetPositionIndex(index, true, false, updateIndicator: false);
+@@ -230 +231 @@
+-        private void SetPositionIndex(int positionIndex, bool smooth, bool snap)
++        private void SetPositionIndex(int positionIndex, bool smooth, bool snap, bool updateIndicator = true)
+@@ -243 +244 @@
+-            UpdateIndicator(DataSource.GetDataIndex(positionIndex));
++            if (updateIndicator) UpdateIndicator(DataSource.GetDataIndex(positionIndex));

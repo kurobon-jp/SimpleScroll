@@ -1,0 +1,8107 @@
+{
+    "variant": "current",
+    "unity": "2022.1.25f1",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "os": "Windows 11  (10.0.26300) 64bit",
+    "utc": "2026-12-19T06:19:23.0046665Z",
+    "processorCount": 12,
+    "timerFrequency": 10000000,
+    "profilerEnabled": false,
+    "allocationMeasurement": "GC.Alloc marker event count; separately recorded outside CPU measurements",
+    "rows": [
+        {
+            "component": "FixedListScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "smooth_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "refresh_keep",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "refresh_rebind",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "async_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "async_start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "smooth_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "refresh_keep",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "refresh_rebind",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "async_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "async_start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "smooth_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "refresh_keep",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "refresh_rebind",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "async_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "async_start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "smooth_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "refresh_keep",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "refresh_rebind",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "async_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "async_start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "smooth_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "refresh_keep",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "refresh_rebind",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "async_move_complete",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "async_start_stop",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "idle",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "drag_update",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "immediate_move",
+            "count": 100,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "measured_normalized_refresh",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 8,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "smooth_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "refresh_keep",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "refresh_rebind",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "async_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "async_start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "smooth_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "refresh_keep",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "refresh_rebind",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "async_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "async_start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedGridScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "smooth_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "refresh_keep",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "refresh_rebind",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "async_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "async_start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "SizedListScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "smooth_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "refresh_keep",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "refresh_rebind",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "async_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "async_start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "smooth_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "refresh_keep",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "refresh_rebind",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 64,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "async_move_complete",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 16,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "async_start_stop",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 256,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 3.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "idle",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "drag_update",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "immediate_move",
+            "count": 10000,
+            "axis": 0,
+            "samples": 7,
+            "batch": 512,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "LazyLayoutListScroll",
+            "scenario": "measured_normalized_refresh",
+            "count": 10000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 8,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_idle_False",
+            "count": 10,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_refresh_False",
+            "count": 10,
+            "axis": 1,
+            "samples": 7,
+            "batch": 32,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_idle_True",
+            "count": 10,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_refresh_True",
+            "count": 10,
+            "axis": 1,
+            "samples": 7,
+            "batch": 32,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_idle_False",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_refresh_False",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 32,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_idle_True",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_refresh_True",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 32,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_idle_False",
+            "count": 1000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_refresh_False",
+            "count": 1000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 32,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_idle_True",
+            "count": 1000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 1024,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "CarouselScroll",
+            "scenario": "indicator_refresh_True",
+            "count": 1000,
+            "axis": 1,
+            "samples": 7,
+            "batch": 32,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_legacy",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_Linear",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_InQuad",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_OutQuad",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_InOutQuad",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_InCubic",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_OutCubic",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        },
+        {
+            "component": "FixedListScroll",
+            "scenario": "core_timed_InOutCubic",
+            "count": 100,
+            "axis": 1,
+            "samples": 7,
+            "batch": 128,
+            "usPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bytesPerOperation": [],
+            "framesPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "createdPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "bindsPerOperation": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "collections": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "retainedCells": 0,
+            "indicatorInstances": 0,
+            "allocationEventsPerOperation": 0.0
+        }
+    ]
+}

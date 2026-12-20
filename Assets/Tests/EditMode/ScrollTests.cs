@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -40,7 +42,12 @@ namespace SimpleScroll.Tests
             public readonly Dictionary<int, GameObject> Cells = new();
             public int BindCount;
             public float[] Sizes;
-            public int GetDataCount() => Count;
+            public System.Action OnCount;
+            public int GetDataCount()
+            {
+                OnCount?.Invoke();
+                return Count;
+            }
             public GameObject GetCellView(int index) => Prefab;
             public int GetCellViewType(int index) => 0;
             public float GetCellViewSize(int index)
@@ -80,6 +87,80 @@ namespace SimpleScroll.Tests
         [TestCase(typeof(SizedListScroll), 1)]
         [TestCase(typeof(LazyLayoutListScroll), 0)]
         [TestCase(typeof(LazyLayoutListScroll), 1)]
+        public void IndexOffsetUsesTheSameLogicalDirectionOnBothAxes(System.Type scrollType, int axis)
+        {
+            var scroll = (Component)typeof(ScrollTests).GetMethod(nameof(Create), BindingFlags.Instance | BindingFlags.NonPublic)
+                .MakeGenericMethod(scrollType).Invoke(this, new object[] { axis });
+            Source source = scrollType == typeof(LazyLayoutListScroll) ? new LazySource() : new Source();
+            source.Prefab = _prefab;
+            scrollType.GetMethod("SetDataSource").Invoke(scroll, new object[] { source });
+            scrollType.GetMethod("SetPositionIndex", new[] { typeof(int), typeof(float), typeof(float), typeof(float), typeof(ScrollEase) })
+                .Invoke(scroll, new object[] { 50, 0.5f, 25f, 0f, ScrollEase.Linear });
+            var tick = scrollType.GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+            tick.Invoke(scroll, null);
+            tick.Invoke(scroll, null);
+            Assert.That(source.Cells[50].transform.localPosition[axis] + _content.localPosition[axis],
+                Is.EqualTo(axis == 0 ? -25f : 25f).Within(0.001f));
+            Assert.That(scrollType.GetProperty("IsIdling").GetValue(scroll), Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void CarouselLayoutResizeDoesNotCompleteAnActiveTimedMove(int axis)
+        {
+            var scroll = Create<CarouselScroll>(axis);
+            scroll.Loop = false;
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            scroll.SetPositionIndex(3, duration: 1f, easing: ScrollEase.Linear);
+            var scroller = typeof(BaseScroll<IDataSource>).GetProperty("Scroller", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroll);
+            scroller.GetType().GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroller, new object[] { 0.25f });
+            var position = scroll.ScrollPosition;
+            typeof(CarouselScroll).GetMethod("Reposition", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(scroll, new object[] { 0f, true });
+            Assert.That(scroll.IsSnapping, Is.True);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(position));
+            scroller.GetType().GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroller, new object[] { 0.75f });
+            Assert.That(scroll.IsIdling, Is.True);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(axis == 0 ? -300f : 300f));
+        }
+
+        [Test]
+        public void LegacySmoothOverloadsForwardToTimedNavigation()
+        {
+            var scroll = Create<FixedListScroll>(1);
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+#pragma warning disable CS0618 // Compatibility entry points are intentionally exercised here.
+            scroll.SetPositionIndex(50, smooth: false);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(4900f));
+            scroll.SetPositionIndex(40, anchor: 0.5f, smooth: false);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(3900f));
+            scroll.SetScrollPosition(100f, false);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(100f));
+            scroll.SetPositionIndex(50, smooth: true);
+#pragma warning restore CS0618
+            Assert.That(scroll.IsSnapping, Is.True);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void IndexOffsetClampsAfterAlignment(int axis)
+        {
+            var scroll = Create<FixedListScroll>(axis);
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            scroll.SetPositionIndex(0, anchor: 0f, offset: -500f, duration: 0f);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(0f));
+            scroll.SetPositionIndex(99, anchor: 1f, offset: 500f, duration: 0f);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(axis == 0 ? -9700f : 9700f));
+        }
+
+        [TestCase(typeof(FixedListScroll), 0)]
+        [TestCase(typeof(FixedListScroll), 1)]
+        [TestCase(typeof(FixedGridScroll), 0)]
+        [TestCase(typeof(FixedGridScroll), 1)]
+        [TestCase(typeof(SizedListScroll), 0)]
+        [TestCase(typeof(SizedListScroll), 1)]
+        [TestCase(typeof(LazyLayoutListScroll), 0)]
+        [TestCase(typeof(LazyLayoutListScroll), 1)]
         public void StopScroll_CancelsPendingTarget(System.Type scrollType, int axis)
         {
             var scroll = (Component)typeof(ScrollTests).GetMethod(nameof(Create), BindingFlags.Instance | BindingFlags.NonPublic)
@@ -88,7 +169,7 @@ namespace SimpleScroll.Tests
             source.Prefab = _prefab;
             scrollType.GetMethod("SetDataSource").Invoke(scroll, new object[] { source });
             scrollType.GetMethod("Refresh", new[] { typeof(bool) }).Invoke(scroll, new object[] { true });
-            scrollType.GetMethod("SetPositionIndex").Invoke(scroll, new object[] { 10, 0.5f, true });
+            scrollType.GetMethod("SetPositionIndex", new[] { typeof(int), typeof(float), typeof(float), typeof(float), typeof(ScrollEase) }).Invoke(scroll, new object[] { 10, 0.5f, 0f, 0.3f, ScrollEase.OutCubic });
             scrollType.GetMethod("StopScroll").Invoke(scroll, null);
             var position = (float)scrollType.GetProperty("ScrollPosition").GetValue(scroll);
             for (var i = 0; i < 3; i++)
@@ -106,7 +187,7 @@ namespace SimpleScroll.Tests
             var scroll = Create<LazyLayoutListScroll>(axis);
             scroll.SetDataSource(new LazySource { Prefab = _prefab, Count = 10 });
             Tick(scroll);
-            scroll.SetPositionIndex(index, anchor, false);
+            scroll.SetPositionIndex(index, anchor, duration: 0f);
             Tick(scroll);
             Tick(scroll);
             Assert.That(typeof(LazyLayoutListScroll).GetField("_targetIndex", BindingFlags.Instance | BindingFlags.NonPublic)
@@ -213,7 +294,7 @@ namespace SimpleScroll.Tests
                 if (action == 0) scroll.StopScroll();
                 else if (action == 1) scroll.SetNormalizedPosition(0.5f);
                 else if (action == 2) scroll.SetNormalizedPosition(1f);
-                else scroll.SetPositionIndex(9, smooth: false);
+                else scroll.SetPositionIndex(9, duration: 0f);
             });
             Tick(scroll);
             Assert.That(handled, Is.True, "The listener must run during the first measured position correction.");
@@ -241,7 +322,7 @@ namespace SimpleScroll.Tests
             source.AddRange(new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 });
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(9, smooth: false);
+            scroll.SetPositionIndex(9, duration: 0f);
             Tick(scroll);
             Assert.That(Mathf.Abs(scroll.ScrollPosition), Is.GreaterThan(0f));
             if (clear) source.Clear();
@@ -383,7 +464,7 @@ namespace SimpleScroll.Tests
             source.Prefab = _prefab;
             scrollType.GetMethod("SetDataSource").Invoke(scroll, new object[] { source });
             scrollType.GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroll, null);
-            scrollType.GetMethod("SetPositionIndex").Invoke(scroll, new object[] { 50, 0.5f, true });
+            scrollType.GetMethod("SetPositionIndex", new[] { typeof(int), typeof(float), typeof(float), typeof(float), typeof(ScrollEase) }).Invoke(scroll, new object[] { 50, 0.5f, 0f, 0.3f, ScrollEase.OutCubic });
             var binds = source.BindCount;
             scrollType.GetMethod("SetNormalizedPosition").Invoke(scroll, new object[] { 0.25f });
             Assert.That(source.BindCount, Is.EqualTo(binds));
@@ -448,7 +529,7 @@ namespace SimpleScroll.Tests
             Tick(scroll);
             var pending = typeof(BaseScroll<ILazyLayoutDataSource>).GetField("_normalizedPosition", BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.That(pending.GetValue(scroll), Is.EqualTo(1f));
-            if (navigateToCell) scroll.SetPositionIndex(9, smooth: false);
+            if (navigateToCell) scroll.SetPositionIndex(9, duration: 0f);
             else scroll.StopScroll();
             Assert.That(pending.GetValue(scroll), Is.NaN);
             for (var frame = 0; frame < 20; frame++) Tick(scroll);
@@ -538,6 +619,406 @@ namespace SimpleScroll.Tests
             Assert.That(scroller.GetType().GetProperty("TargetPosition", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroller), Is.EqualTo(600f));
         }
 
+        private sealed class FaultingSource : IDataSource
+        {
+            public int GetDataCount() => 100;
+            public GameObject GetCellView(int index) => throw new System.InvalidOperationException("Cell creation failed.");
+            public void SetData(int index, GameObject cell) {}
+        }
+
+        private sealed class CallbackFaultingSource : IDataSource
+        {
+            public GameObject Prefab;
+            public System.Action Bind;
+            public int GetDataCount() => 100;
+            public GameObject GetCellView(int index) => Prefab;
+            public void SetData(int index, GameObject cell) => Bind?.Invoke();
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void LayoutFailureFaultsAnAsyncRequestStartedDuringBinding(bool replacePending)
+        {
+            var scroll = Create<FixedListScroll>(1);
+            var source = new CallbackFaultingSource { Prefab = _prefab };
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            var previous = replacePending ? scroll.SetPositionIndexAsync(10, duration: 1f) : null;
+            Task pending = null;
+            source.Bind = () =>
+            {
+                pending = scroll.SetPositionIndexAsync(20, duration: 1f);
+                throw new System.InvalidOperationException("Binding failed after starting navigation.");
+            };
+            scroll.Refresh(true);
+            Assert.Throws<TargetInvocationException>(() => Tick(scroll));
+            Assert.That(pending, Is.Not.Null);
+            Assert.That(pending.IsFaulted, Is.True);
+            Assert.That(pending.Exception.InnerException, Is.TypeOf<System.InvalidOperationException>());
+            if (previous != null) Assert.That(previous.IsCanceled, Is.True);
+            Assert.That(scroll.IsIdling, Is.True);
+        }
+
+        [TestCase(0, 0f)]
+        [TestCase(1, 0f)]
+        [TestCase(2, 0f)]
+        [TestCase(3, 0f)]
+        [TestCase(4, 0f)]
+        [TestCase(0, 1f)]
+        [TestCase(1, 1f)]
+        [TestCase(2, 1f)]
+        [TestCase(3, 1f)]
+        [TestCase(4, 1f)]
+        public void CarouselSelectionCallbackCancelsARequestBeforeItStarts(int action, float duration)
+        {
+            // Before the first layout there are no pooled GameObjects to Destroy in EditMode.
+            var scroll = action == 2 ? Create<CarouselScroll>(1) : (CarouselScroll)CreateAsyncScroll(typeof(CarouselScroll));
+            if (action == 2)
+            {
+                scroll.Loop = false;
+                scroll.SetDataSource(new Source { Prefab = _prefab });
+            }
+            Task replacement = null;
+            scroll.OnSelected += index =>
+            {
+                if (index != 3) return;
+                if (action == 0) scroll.StopScroll();
+                else if (action == 1)
+                    typeof(BaseScroll<IDataSource>).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroll, null);
+                else if (action == 2) scroll.SetDataSource(new Source { Prefab = _prefab });
+                else if (action == 3) replacement = scroll.SetPositionIndexAsync(5, duration: 1f);
+                else scroll.SetPositionIndex(5, duration: 1f);
+            };
+            var pending = scroll.SetPositionIndexAsync(3, duration: duration);
+            Assert.That(pending.IsCanceled, Is.True);
+            if (action >= 3)
+            {
+                StepMovement(scroll, 1f);
+                TickComponent(scroll);
+                Assert.That(scroll.ScrollPosition, Is.EqualTo(500f));
+                if (replacement != null) Assert.That(replacement.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            }
+            else Assert.That(scroll.ScrollPosition, Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void CarouselImmediateSameIndexNavigationStillNotifiesSelection()
+        {
+            var scroll = (CarouselScroll)CreateAsyncScroll(typeof(CarouselScroll));
+            var notifications = 0;
+            scroll.OnSelected += index => { Assert.That(index, Is.EqualTo(0)); notifications++; };
+            scroll.SetPositionIndex(0, duration: 0f);
+            scroll.SnapToNearest(duration: 0f);
+#pragma warning disable CS0618
+            scroll.SetPositionIndex(0, false);
+            scroll.SnapToNearest(false);
+#pragma warning restore CS0618
+            var task = scroll.SetPositionIndexAsync(0, duration: 0f);
+            Assert.That(task.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            Assert.That(notifications, Is.EqualTo(5));
+            scroll.SetPositionIndex(0, duration: 1f);
+            Assert.That(notifications, Is.EqualTo(5));
+        }
+
+        [TestCase(0, false)]
+        [TestCase(1, false)]
+        [TestCase(0, true)]
+        [TestCase(1, true)]
+        public void LazyImmediateNavigationWaitsForDestinationMeasurement(int axis, bool async)
+        {
+            var scroll = Create<LazyLayoutListScroll>(axis);
+            ((RectTransform)_prefab.transform).sizeDelta = new Vector2(40f, 40f);
+            var source = new MeasuredSource { Prefab = _prefab };
+            for (var i = 0; i < 10; i++) source.Add(i);
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            Task pending = null;
+            if (async) pending = scroll.SetPositionIndexAsync(9, anchor: 1f, duration: 0f);
+            else scroll.SetPositionIndex(9, anchor: 1f, duration: 0f);
+            Tick(scroll);
+            if (pending != null) Assert.That(pending.IsCompleted, Is.False, "The destination has not been measured yet.");
+            for (var i = 0; i < 5; i++) Tick(scroll);
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(axis == 0 ? -100f : 100f).Within(0.001f));
+            if (pending != null) Assert.That(pending.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            Assert.That(_content.localPosition[axis], Is.EqualTo(scroll.ScrollPosition).Within(0.001f));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void LazyOffsetMeasuresOffscreenTarget(int axis)
+        {
+            var scroll = Create<LazyLayoutListScroll>(axis);
+            ((RectTransform)_prefab.transform).sizeDelta = new Vector2(40f, 40f);
+            var source = new MeasuredSource { Prefab = _prefab };
+            for (var i = 0; i < 100; i++) source.Add(i);
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            var task = scroll.SetPositionIndexAsync(50, offset: 2000f, duration: 0f);
+            for (var i = 0; i < 10 && !task.IsCompleted; i++) Tick(scroll);
+            Assert.That(source.GetCellViewSize(50), Is.EqualTo(40f));
+            Assert.That(task.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            var back = scroll.SetPositionIndexAsync(0, duration: 0f);
+            for (var i = 0; i < 10 && !back.IsCompleted; i++) Tick(scroll);
+            Assert.That(back.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+        }
+
+        [Test]
+        public void CarouselCountCallbackCannotOverwriteReplacementSelection()
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            var source = new Source { Prefab = _prefab };
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            Task replacement = null;
+            var pendingStart = typeof(BaseScroll<IDataSource>).GetField("_positionStartPending",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            source.OnCount = () =>
+            {
+                if (!(bool)pendingStart.GetValue(scroll)) return;
+                source.OnCount = null;
+                replacement = scroll.SetPositionIndexAsync(6, duration: 1f);
+            };
+            var first = scroll.SetPositionIndexAsync(5);
+            Assert.That(first.IsCanceled, Is.True);
+            Assert.That(replacement.IsCompleted, Is.False);
+            Assert.That(typeof(CarouselScroll).GetField("_positionIndex", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetValue(scroll), Is.EqualTo(6));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CarouselShrinkCancelsRemovedDestinationAndPreservesListenerMove(bool listenerMove)
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            var source = new Source { Prefab = _prefab };
+            scroll.SetDataSource(source);
+            Tick(scroll);
+            Task original = null;
+            if (listenerMove) scroll.SetPositionIndex(8, duration: 0f);
+            else original = scroll.SetPositionIndexAsync(8, duration: 1f);
+            source.Count = 5;
+            Task replacement = null;
+            if (listenerMove) scroll.OnSelected += index =>
+            {
+                if (index == 4) replacement = scroll.SetPositionIndexAsync(2, duration: 1f);
+            };
+            scroll.Refresh();
+            Tick(scroll);
+            if (listenerMove)
+            {
+                Assert.That(replacement, Is.Not.Null);
+                Assert.That(replacement.IsCompleted, Is.False);
+            }
+            else Assert.That(original.IsCanceled, Is.True);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CarouselCanceledSelectionExceptionIsLogged(bool replace)
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            Tick(scroll);
+            Task replacement = null;
+            scroll.OnSelected += index =>
+            {
+                if (index != 5) return;
+                if (replace) replacement = scroll.SetPositionIndexAsync(6, duration: 0f);
+                else scroll.StopScroll();
+                throw new System.InvalidOperationException("selection listener failed");
+            };
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Exception,
+                new System.Text.RegularExpressions.Regex("InvalidOperationException: selection listener failed"));
+            var task = scroll.SetPositionIndexAsync(5);
+            Assert.That(task.IsCanceled, Is.True);
+            if (replace) Assert.That(replacement.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+        }
+
+        [Test]
+        public void CarouselSelectionExceptionFaultsRequest()
+        {
+            var scroll = Create<CarouselScroll>(1);
+            scroll.Loop = false;
+            scroll.SetDataSource(new Source { Prefab = _prefab });
+            Tick(scroll);
+            scroll.OnSelected += _ => throw new System.InvalidOperationException();
+            var task = scroll.SetPositionIndexAsync(5);
+            Assert.That(task.IsFaulted, Is.True);
+            Assert.That(task.Exception.InnerException, Is.TypeOf<System.InvalidOperationException>());
+            Assert.That(scroll.IsIdling, Is.True);
+        }
+
+        [Test]
+        public void AsyncIndexFaultsIfCellLayoutThrows()
+        {
+            var scroll = Create<FixedListScroll>(1);
+            scroll.SetDataSource(new FaultingSource());
+            var task = scroll.SetPositionIndexAsync(5, duration: 1f);
+            Assert.Throws<TargetInvocationException>(() => Tick(scroll));
+            Assert.That(task.IsFaulted, Is.True);
+            Assert.That(task.Exception.InnerException, Is.TypeOf<System.InvalidOperationException>());
+            Assert.That(scroll.IsIdling, Is.True);
+        }
+
+        private Component CreateAsyncScroll(System.Type scrollType, int axis = 1)
+        {
+            var scroll = (Component)typeof(ScrollTests).GetMethod(nameof(Create), BindingFlags.Instance | BindingFlags.NonPublic)
+                .MakeGenericMethod(scrollType).Invoke(this, new object[] { axis });
+            if (scroll is CarouselScroll carousel) carousel.Loop = false;
+            Source source = scroll is LazyLayoutListScroll ? new LazySource() : new Source();
+            source.Prefab = _prefab;
+            scrollType.GetMethod("SetDataSource").Invoke(scroll, new object[] { source });
+            TickComponent(scroll);
+            return scroll;
+        }
+
+        private static void TickComponent(Component scroll)
+            => scroll.GetType().GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroll, null);
+
+        private static Task NavigateAsync(Component scroll, int index, float duration, CancellationToken token = default)
+        {
+            if (scroll is CarouselScroll carousel) return carousel.SetPositionIndexAsync(index, duration, ScrollEase.Linear, token);
+            return (Task)scroll.GetType().GetMethod("SetPositionIndexAsync")
+                .Invoke(scroll, new object[] { index, 0.5f, 0f, duration, ScrollEase.Linear, token });
+        }
+
+        private static void StepMovement(Component scroll, float deltaTime)
+        {
+            var scroller = scroll.GetType().BaseType.GetProperty("Scroller", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroll);
+            scroller.GetType().GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroller, new object[] { deltaTime });
+        }
+
+        private static readonly System.Type[] AsyncScrollTypes =
+        {
+            typeof(FixedListScroll), typeof(FixedGridScroll), typeof(SizedListScroll),
+            typeof(LazyLayoutListScroll), typeof(CarouselScroll)
+        };
+
+        private static IEnumerable<TestCaseData> AsyncArrivalCases()
+        {
+            foreach (var type in AsyncScrollTypes)
+            foreach (var axis in new[] { 0, 1 }) yield return new TestCaseData(type, axis);
+        }
+
+        [TestCaseSource(nameof(AsyncArrivalCases))]
+        public void AsyncIndexCompletesAfterArrival(System.Type scrollType, int axis)
+        {
+            var scroll = CreateAsyncScroll(scrollType, axis);
+            var task = NavigateAsync(scroll, 10, 1f);
+            Assert.That(task.IsCompleted, Is.False);
+            TickComponent(scroll);
+            StepMovement(scroll, 1f);
+            TickComponent(scroll);
+            Assert.That(task.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            Assert.That(scrollType.GetProperty("IsIdling").GetValue(scroll), Is.True);
+        }
+
+        private static IEnumerable<TestCaseData> AsyncInterruptionCases()
+        {
+            foreach (var type in AsyncScrollTypes)
+            for (var action = 0; action < 6; action++) yield return new TestCaseData(type, action);
+        }
+
+        [TestCaseSource(nameof(AsyncInterruptionCases))]
+        public void AsyncIndexCancelsWhenInterrupted(System.Type scrollType, int action)
+        {
+            var scroll = CreateAsyncScroll(scrollType);
+            using var cancellation = new CancellationTokenSource();
+            var task = NavigateAsync(scroll, 10, 5f, cancellation.Token);
+            if (action == 0) scrollType.GetMethod("StopScroll").Invoke(scroll, null);
+            else if (action == 1)
+            {
+                cancellation.Cancel();
+                TickComponent(scroll);
+            }
+            else if (action == 2) scrollType.GetMethod("SetNormalizedPosition").Invoke(scroll, new object[] { 0.5f });
+            else if (action == 3)
+            {
+                var source = (Source)scrollType.BaseType.GetProperty("DataSource", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroll);
+                source.Count = 0;
+                TickComponent(scroll);
+            }
+            else if (action == 4)
+            {
+                var pointer = new PointerEventData(null) { pointerDrag = _root, pointerId = 1 };
+                ((IBeginDragHandler)scroll).OnBeginDrag(pointer);
+                ((IEndDragHandler)scroll).OnEndDrag(pointer);
+            }
+            else
+            {
+                if (scroll is CarouselScroll carousel) carousel.SetPositionIndex(3, duration: 0f);
+                else scrollType.GetMethod("SetPositionIndex", new[] { typeof(int), typeof(float), typeof(float), typeof(float), typeof(ScrollEase) })
+                    .Invoke(scroll, new object[] { 3, 0.5f, 0f, 0f, ScrollEase.Linear });
+            }
+            Assert.That(task.IsCanceled, Is.True);
+        }
+
+        [TestCaseSource(nameof(AsyncScrollTypes))]
+        public void AsyncIndexPreservesAlreadySuppressedExecutionContext(System.Type scrollType)
+        {
+            var scroll = CreateAsyncScroll(scrollType);
+            Task task;
+            using (ExecutionContext.SuppressFlow())
+            {
+                task = NavigateAsync(scroll, 10, 1f);
+                Assert.That(ExecutionContext.IsFlowSuppressed(), Is.True);
+            }
+            Assert.That(ExecutionContext.IsFlowSuppressed(), Is.False);
+            scrollType.GetMethod("StopScroll").Invoke(scroll, null);
+            Assert.That(task.IsCanceled, Is.True);
+        }
+
+        [TestCaseSource(nameof(AsyncScrollTypes))]
+        public void NewAsyncIndexCancelsPreviousRequest(System.Type scrollType)
+        {
+            var scroll = CreateAsyncScroll(scrollType);
+            var first = NavigateAsync(scroll, 10, 5f);
+            var second = NavigateAsync(scroll, 20, 0f);
+            Assert.That(first.IsCanceled, Is.True);
+            TickComponent(scroll);
+            TickComponent(scroll);
+            Assert.That(second.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+        }
+
+        [TestCaseSource(nameof(AsyncScrollTypes))]
+        public void PreCanceledAsyncIndexDoesNotInterruptCurrentMove(System.Type scrollType)
+        {
+            var scroll = CreateAsyncScroll(scrollType);
+            var active = NavigateAsync(scroll, 10, 5f);
+            using var cancellation = new CancellationTokenSource();
+            cancellation.Cancel();
+            var canceled = NavigateAsync(scroll, 20, 0f, cancellation.Token);
+            Assert.That(canceled.IsCanceled, Is.True);
+            Assert.That(active.IsCompleted, Is.False);
+            scrollType.GetMethod("StopScroll").Invoke(scroll, null);
+        }
+
+        [Test]
+        public void PositionListenerCanChainAsyncRequestsWithoutCancelingCompletedTask()
+        {
+            var scroll = (FixedListScroll)CreateAsyncScroll(typeof(FixedListScroll));
+            var changed = new ScrollEvent();
+            var scroller = typeof(BaseScroll<IDataSource>).GetProperty("Scroller", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scroll);
+            scroller.GetType().GetField("_onValueChanged", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(scroller, changed);
+            Task second = null;
+            changed.AddListener(value =>
+            {
+                if (value == 200f) second = scroll.SetPositionIndexAsync(5, duration: 1f);
+            });
+            var first = scroll.SetPositionIndexAsync(3, duration: 1f);
+            StepMovement(scroll, 1f);
+            Assert.That(first.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            Assert.That(second, Is.Not.Null);
+            Assert.That(second.IsCompleted, Is.False);
+            StepMovement(scroll, 1f);
+            TickComponent(scroll);
+            Assert.That(second.Status, Is.EqualTo(TaskStatus.RanToCompletion));
+            Assert.That(scroll.ScrollPosition, Is.EqualTo(400f));
+        }
+
         private T Create<T>(int axis) where T : Component
         {
             _root = new GameObject("Scroll test", typeof(RectTransform));
@@ -585,7 +1066,7 @@ namespace SimpleScroll.Tests
                 .MakeGenericMethod(scrollType).Invoke(this, new object[] { axis });
             var source = new Source { Prefab = _prefab };
             scrollType.GetMethod("SetDataSource").Invoke(scroll, new object[] { source });
-            scrollType.GetMethod("SetPositionIndex").Invoke(scroll, new object[] { 50, 0.5f, false });
+            scrollType.GetMethod("SetPositionIndex", new[] { typeof(int), typeof(float), typeof(float), typeof(float), typeof(ScrollEase) }).Invoke(scroll, new object[] { 50, 0.5f, 0f, 0f, ScrollEase.OutCubic });
             Assert.That(source.BindCount, Is.EqualTo(0), "Layout initialization must not bind cells at the old position.");
             scrollType.GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(scroll, null);
             Assert.That(source.Cells[50].transform.localPosition[axis] + _content.localPosition[axis], Is.EqualTo(0f).Within(0.001f));
@@ -609,7 +1090,7 @@ namespace SimpleScroll.Tests
             var source = new Source { Prefab = _prefab };
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(10, anchor, false);
+            scroll.SetPositionIndex(10, anchor, duration: 0f);
             Tick(scroll);
             Assert.That(source.Cells[10].transform.localPosition[axis] + _content.localPosition[axis],
                 Is.EqualTo(expectedCenter).Within(0.001f));
@@ -623,7 +1104,7 @@ namespace SimpleScroll.Tests
             var source = new Source { Prefab = _prefab };
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(3, 0.5f, false);
+            scroll.SetPositionIndex(3, 0.5f, duration: 0f);
             Tick(scroll);
             Assert.That(scroll.ScrollPosition, Is.EqualTo(expectedPosition).Within(0.001f));
             Assert.That(source.Cells[3].transform.localPosition[axis] + _content.localPosition[axis],
@@ -646,7 +1127,7 @@ namespace SimpleScroll.Tests
             var source = new Source { Prefab = _prefab };
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(30, anchor, false);
+            scroll.SetPositionIndex(30, anchor, duration: 0f);
             Tick(scroll);
             Assert.That(source.Cells[30].transform.localPosition[axis] + _content.localPosition[axis],
                 Is.EqualTo(expectedCenter).Within(0.001f));
@@ -660,7 +1141,7 @@ namespace SimpleScroll.Tests
             var source = new Source { Prefab = _prefab };
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(4, 0.5f, false);
+            scroll.SetPositionIndex(4, 0.5f, duration: 0f);
             Tick(scroll);
             Assert.That(source.Cells[4].transform.localPosition[axis] + _content.localPosition[axis],
                 Is.EqualTo(0f).Within(0.001f));
@@ -678,13 +1159,13 @@ namespace SimpleScroll.Tests
             };
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(3, 0.5f, false);
+            scroll.SetPositionIndex(3, 0.5f, duration: 0f);
             Tick(scroll);
             Assert.That(scroll.ScrollPosition,
                 Is.EqualTo(axis == 0 ? -187.5f : 187.5f).Within(0.001f));
             Assert.That(source.Cells[3].transform.localPosition[axis] + _content.localPosition[axis],
                 Is.EqualTo(0f).Within(0.001f));
-            scroll.SetPositionIndex(100, 1f, false);
+            scroll.SetPositionIndex(100, 1f, duration: 0f);
             Assert.That(scroll.NormalizedPosition, Is.EqualTo(1f).Within(0.001f));
         }
 
@@ -723,7 +1204,7 @@ namespace SimpleScroll.Tests
             var source = new Source { Prefab = _prefab, Count = 11 };
             scroll.SetDataSource(source);
             Tick(scroll);
-            scroll.SetPositionIndex(9, 1f, false);
+            scroll.SetPositionIndex(9, 1f, duration: 0f);
             Tick(scroll);
             Assert.That(scroll.NormalizedPosition, Is.EqualTo(1f).Within(0.001f));
             Assert.That(source.Cells.ContainsKey(10), Is.True);
@@ -740,7 +1221,7 @@ namespace SimpleScroll.Tests
             var created = _content.childCount;
             Assert.That(created, Is.LessThan(source.Count));
             var originalCells = new HashSet<GameObject>(source.Cells.Values);
-            scroll.SetScrollPosition(2000f, false);
+            scroll.SetScrollPosition(2000f, duration: 0f);
             Tick(scroll);
             Assert.That(_content.childCount, Is.EqualTo(created));
             Assert.That(originalCells.Contains(source.Cells[20]), Is.True);
@@ -772,7 +1253,7 @@ namespace SimpleScroll.Tests
             var scroll = Create<SizedListScroll>(1);
             scroll.SetDataSource(new Source { Prefab = _prefab, Count = 0 });
             scroll.Refresh();
-            Assert.DoesNotThrow(() => scroll.SetPositionIndex(5, smooth: false));
+            Assert.DoesNotThrow(() => scroll.SetPositionIndex(5, duration: 0f));
             Tick(scroll);
             Assert.That(scroll.VisibleRange, Is.EqualTo(Range.Empty));
         }

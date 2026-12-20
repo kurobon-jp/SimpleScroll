@@ -24,7 +24,7 @@ namespace SimpleScroll
         [SerializeField, Tooltip("px/sec²")] private float _deceleration = 10000f; // px/sec²
         [SerializeField, Tooltip("px/sec")] private float _maxVelocity = 10000f; // px/sec
 
-        [SerializeField, Range(0.1f, 1f), Tooltip("%")]
+        [SerializeField, Range(0.001f, 1f), Tooltip("%")]
         private float _dragSensitivity = 1f;
 
         [SerializeField]
@@ -42,6 +42,10 @@ namespace SimpleScroll
         private float _velocity;
         private float _elasticTime;
         private double _snapRemainder;
+        private float _duration;
+        private float _elapsed;
+        private float _startPosition;
+        private ScrollEase _easing;
         private Vector2 _pointerPoint;
         private RectTransform _dragTarget;
         private int _dragFrame;
@@ -109,8 +113,16 @@ namespace SimpleScroll
         internal void Initialize(float scrollSize = float.PositiveInfinity)
         {
             ScrollSize = Mathf.Max(0f, scrollSize);
-            ScrollPosition = ClampPosition(ScrollPosition);
-            _targetPosition = IsIdling ? ScrollPosition : ClampPosition(_targetPosition);
+            var position = ClampPosition(ScrollPosition);
+            if (_duration > 0f && position != ScrollPosition)
+            {
+                _startPosition = position;
+                _duration -= _elapsed;
+                _elapsed = 0f;
+            }
+            ScrollPosition = position;
+            if (IsIdling) _targetPosition = ScrollPosition;
+            else SetTargetPosition(_targetPosition);
             _stateChanged = true;
         }
 
@@ -167,10 +179,32 @@ namespace SimpleScroll
             }
         }
 
-        // Retarget a moving layout without resetting its velocity or restarting the movement.
+        internal void ScrollTo(float position, float duration, ScrollEase easing)
+        {
+            ScrollEasing.Validate(duration, easing);
+            Stop();
+            _targetPosition = ClampPosition(position);
+            if (duration > 0f && _targetPosition != ScrollPosition)
+            {
+                OnSnap();
+                _startPosition = ScrollPosition;
+                _duration = duration;
+                _easing = easing;
+            }
+            else ScrollPosition = _targetPosition;
+        }
+
+        // Retarget layout corrections while preserving velocity and the remaining movement time.
         internal void SetTargetPosition(float position)
         {
-            _targetPosition = State == ScrollState.Coasting ? position : ClampPosition(position);
+            var target = State == ScrollState.Coasting ? position : ClampPosition(position);
+            if (_duration > 0f && target != _targetPosition)
+            {
+                _startPosition = ScrollPosition;
+                _duration -= _elapsed;
+                _elapsed = 0f;
+            }
+            _targetPosition = target;
             if (IsIdling && Mathf.Abs(_targetPosition - ScrollPosition) > PositionTolerance) OnSnap();
         }
 
@@ -178,6 +212,7 @@ namespace SimpleScroll
         internal void ShiftPosition(float delta)
         {
             _targetPosition += delta;
+            _startPosition += delta;
             ScrollPosition += delta;
             if (IsIdling) _targetPosition = ScrollPosition;
         }
@@ -187,6 +222,8 @@ namespace SimpleScroll
             State = ScrollState.Snapping;
             _velocity = 0f;
             _snapRemainder = 0d;
+            _duration = 0f;
+            _elapsed = 0f;
         }
 
         internal float Update(float deltaTime)
@@ -216,7 +253,17 @@ namespace SimpleScroll
             if (deltaTime <= 0f) return 0f;
             var speed = _velocity;
             var scrollPos = ScrollPosition;
-            if (IsSnapping) _targetPosition = ClampPosition(_targetPosition);
+            if (IsSnapping) SetTargetPosition(_targetPosition);
+            if (IsSnapping && _duration > 0f)
+            {
+                var previous = ScrollPosition;
+                _elapsed = Mathf.Min(_duration, _elapsed + deltaTime);
+                var position = Mathf.LerpUnclamped(_startPosition, _targetPosition,
+                    ScrollEasing.Evaluate(_easing, _elapsed / _duration));
+                if (_elapsed >= _duration) MoveTo(_targetPosition, false);
+                else ScrollPosition = position;
+                return ScrollPosition - previous;
+            }
             var targetPosition = _targetPosition;
             if (State == ScrollState.Coasting)
             {
@@ -273,6 +320,8 @@ namespace SimpleScroll
             _scrollDelta = 0f;
             _elasticTime = 0f;
             _snapRemainder = 0d;
+            _duration = 0f;
+            _elapsed = 0f;
         }
 
         internal float ClampPosition(float position)
