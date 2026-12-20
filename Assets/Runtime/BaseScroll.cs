@@ -343,7 +343,7 @@ namespace SimpleScroll
         protected virtual bool HasPendingPositionRequest => false;
 
         // Only async calls allocate a completion source. Cancellation is polled on the Unity thread.
-        protected Task BeginPositionAsync(CancellationToken cancellationToken, bool deferStart = false)
+        protected Task BeginPositionAsync(bool deferStart, CancellationToken cancellationToken)
         {
             if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
             if (!isActiveAndEnabled)
@@ -368,7 +368,7 @@ namespace SimpleScroll
         protected Task MoveToPositionAsync(float position, float duration, ScrollEase easing, CancellationToken cancellationToken)
         {
             ScrollEasing.Validate(duration, easing);
-            var task = BeginPositionAsync(cancellationToken);
+            var task = BeginPositionAsync(deferStart: false, cancellationToken: cancellationToken);
             StartPositionAsync(task, position, duration, easing);
             return task;
         }

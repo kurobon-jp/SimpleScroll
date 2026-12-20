@@ -225,7 +225,7 @@ namespace SimpleScroll
             if (DataSource == null || DataSource.GetDataCount() == 0) return Task.CompletedTask;
             EnsureLayout();
             // Selection and indicator listeners can interrupt before movement starts.
-            var task = BeginPositionAsync(cancellationToken, deferStart: true);
+            var task = BeginPositionAsync(deferStart: true, cancellationToken: cancellationToken);
             if (task.IsCompleted) return task;
             try
             {

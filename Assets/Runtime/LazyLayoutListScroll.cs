@@ -219,7 +219,7 @@ namespace SimpleScroll
             if (cancellationToken.IsCancellationRequested) return Task.FromCanceled(cancellationToken);
             ScrollEasing.Validate(duration, easing, offset);
             if (DataSource == null || DataSource.GetDataCount() == 0) return Task.CompletedTask;
-            var task = BeginPositionAsync(cancellationToken);
+            var task = BeginPositionAsync(deferStart: false, cancellationToken: cancellationToken);
             if (!task.IsCompleted) SetIndexRequest(positionIndex, anchor, offset, duration, easing);
             return task;
         }
