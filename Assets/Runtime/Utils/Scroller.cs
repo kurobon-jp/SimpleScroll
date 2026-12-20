@@ -24,7 +24,7 @@ namespace SimpleScroll
         [SerializeField, Tooltip("px/sec²")] private float _deceleration = 10000f; // px/sec²
         [SerializeField, Tooltip("px/sec")] private float _maxVelocity = 10000f; // px/sec
 
-        [SerializeField, Range(0.1f, 1f), Tooltip("%")]
+        [SerializeField, Range(0.001f, 1f), Tooltip("%")]
         private float _dragSensitivity = 1f;
 
         [SerializeField]

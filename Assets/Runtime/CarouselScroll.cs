@@ -89,7 +89,7 @@ namespace SimpleScroll
             {
                 positionIndex = Mathf.RoundToInt(ToScrollOffset(targetPosition) / CellStride);
             }
-            else if (positionIndex == _positionIndex && Mathf.Abs(velocity) >= 10f)
+            else if (positionIndex == _positionIndex && velocity != 0f)
             {
                 positionIndex -= Math.Sign(velocity);
             }
@@ -130,9 +130,21 @@ namespace SimpleScroll
                 UpdateIndicator(selected);
             }
 
+            var stride = CellStride;
+            if (isResized)
+            {
+                var index = _loop ? _positionIndex : Mathf.Clamp(_positionIndex, 0, dataCount - 1);
+                // Apply the new stride before computing the viewport and content position.
+                if (Scroller.IsIdling) SetPositionIndex(index, false, false, updateIndicator: false);
+                else
+                {
+                    SetPositionIndex(index, true, false, updateIndicator: false);
+                    Scroller.SetTargetPosition(ToScrollPosition(_positionIndex * stride));
+                }
+            }
+
             var axis = Scroller.Axis;
             var scrollPosition = Scroller.ScrollPosition;
-            var stride = CellStride;
             var offset = ToScrollOffset(scrollPosition - stride * 0.5f);
             var start = Mathf.FloorToInt((offset - ViewportHalf) / stride);
             var end = Mathf.FloorToInt((offset + ViewportHalf) / stride);
@@ -140,17 +152,6 @@ namespace SimpleScroll
             {
                 start = Mathf.Max(0, start);
                 end = Mathf.Min(end, dataCount - 1);
-                if (isResized)
-                {
-                    var index = Mathf.Clamp(_positionIndex, 0, dataCount - 1);
-                    // Indicators were already updated once for this layout pass above.
-                    if (Scroller.IsIdling) SetPositionIndex(index, false, false, updateIndicator: false);
-                    else
-                    {
-                        SetPositionIndex(index, true, false, updateIndicator: false);
-                        Scroller.SetTargetPosition(ToScrollPosition(_positionIndex * stride));
-                    }
-                }
             }
 
             CellViewPool.ReleaseOutOfRange(start, end);
